@@ -1822,7 +1822,7 @@
     @keyframes fadeOut { to { opacity: 0; } }
     @keyframes descerModal { to { opacity: 0; transform: translateY(10px) scale(0.98); } }
 
-    .conf-caixa { text-align: center; max-width: 380px; padding: 26px 22px 22px; }
+    .conf-caixa { text-align: center; max-width: 380px; padding: 24px 22px 22px; }
     .conf-icone {
       width: 52px; height: 52px; margin: 0 auto 12px;
       display: grid; place-items: center; border-radius: 50%;
@@ -2605,9 +2605,6 @@
   <!-- ================= MODAL DE CONFIRMAÇÃO DE PEDIDO ================= -->
   <div id="modalConfirmar" class="modal-fundo oculto" role="alertdialog" aria-modal="true" aria-labelledby="tituloConfirmar" aria-describedby="confResumo">
     <div class="modal-caixa conf-caixa">
-      <div class="conf-icone" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-      </div>
       <h2 id="tituloConfirmar" class="conf-titulo">Confirmar pedido?</h2>
       <dl id="confResumo" class="conf-resumo">
         <div><dt>Refeição</dt><dd id="confRefeicao"></dd></div>
@@ -3058,6 +3055,14 @@
         m.onclick = (e) => { if (e.target === m) fim(false); };
       });
     }
+
+    /* Vibração tátil curta ao tocar em botões (Android; iOS ignora) */
+    const vibrar = (ms = 10) => { try { navigator.vibrate?.(ms); } catch (_) {} };
+    document.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "touch") return;
+      const alvo = e.target.closest("button, .btn, [role=button]");
+      if (alvo && !alvo.disabled) vibrar(alvo.id === "confSim" ? [12, 40, 18] : 10);
+    }, { passive: true });
 
     async function pedir(refSel, b) {
       const nome = $("#nome").value.trim();
