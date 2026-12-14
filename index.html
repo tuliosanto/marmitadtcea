@@ -8,39 +8,59 @@
   <title>Pedidos de Marmita — DTCEA-SM</title>
   <meta name="description" content="Pedido de marmita do dia — DTCEA-SM">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0E5C3F">
+  <meta name="theme-color" content="#0F1D3D">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Pedidos de Marmita">
+  <meta name="apple-mobile-web-app-title" content="Marmitas">
   <link rel="apple-touch-icon" href="icone-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@400;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet">
   <style>
     :root {
-      --aluminio: #F4F6F8;
-      --tampa: #FFFFFF;
-      --tinta: #1A1F2B;
-      --tinta-fraca: #637381;
-      --verde: #0E5C3F;
-      --verde-claro: #E6F3EE;
-      --verde-hover: #0B4A32;
-      --escuro: #092C1E;
-      --mostarda: #F2C94C;
-      --alerta: #EB5757;
+      --fundo: #F3F6FB;
+      --superficie: #FFFFFF;
+      --superficie-suave: #F8FAFC;
+      --tinta: #0F172A;
+      --tinta-media: #334155;
+      --tinta-fraca: #64748B;
+
+      /* Identidade FAB / DTCEA-SM */
+      --primaria: #1D357A;
+      --primaria-viva: #25469E;
+      --primaria-clara: #EEF2FF;
+      --primaria-borda: #C7D2FE;
+      --marinho: #0F1D3D;
+      --marinho-escuro: #081024;
+      --ouro: #F5B82E;
+      --ouro-claro: #FEF3C7;
+      --ouro-texto: #92400E;
+
+      /* Semântica */
+      --sucesso: #059669;
+      --sucesso-claro: #ECFDF5;
+      --alerta: #DC2626;
+      --alerta-claro: #FEF2F2;
       --linha: #E2E8F0;
-      --raio: 16px;
-      --sombra: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-      --sombra-suave: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --linha-forte: #CBD5E1;
+
+      --raio-sm: 12px;
+      --raio: 18px;
+      --raio-lg: 24px;
+      --sombra-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --sombra-suave: 0 4px 14px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -2px rgba(15, 23, 42, 0.03);
+      --sombra: 0 12px 28px -6px rgba(15, 29, 61, 0.10), 0 4px 10px -3px rgba(15, 29, 61, 0.05);
+      --sombra-flutuante: 0 24px 48px -12px rgba(15, 29, 61, 0.25);
+
       --fonte: 'Inter', system-ui, -apple-system, sans-serif;
-      --fonte-destaque: 'Outfit', 'Inter', system-ui, sans-serif;
+      --fonte-destaque: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
       --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --trans: transform 180ms var(--ease-saida), background-color 180ms ease, border-color 180ms ease,
-        box-shadow 180ms ease, color 180ms ease, opacity 180ms ease;
+      --trans: transform 200ms var(--ease-saida), background-color 200ms ease, border-color 200ms ease,
+        box-shadow 200ms ease, color 200ms ease, opacity 200ms ease;
     }
 
     * {
@@ -62,61 +82,105 @@
 
     body {
       font-family: var(--fonte);
-      background: var(--aluminio);
+      background-color: var(--fundo);
+      background-image:
+        radial-gradient(at 10% 0%, rgba(37, 70, 158, 0.07) 0px, transparent 50%),
+        radial-gradient(at 90% 10%, rgba(245, 184, 46, 0.07) 0px, transparent 45%);
+      background-attachment: fixed;
       color: var(--tinta);
       font-size: 16px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
     }
 
     .wrap {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
-      padding: 0 16px 40px;
+      padding: 0 16px 48px;
     }
 
     .oculto {
       display: none !important;
     }
 
+    .icone-svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      stroke-width: 2.1;
+    }
+
+    /* ── Cabeçalho Hero ────────────────────────────────────────── */
     header {
-      background: var(--verde);
+      background: linear-gradient(135deg, var(--marinho) 0%, var(--primaria) 55%, #16295A 100%);
       color: #fff;
-      padding: calc(env(safe-area-inset-top) + 20px) 16px 20px;
-      background-image: linear-gradient(135deg, var(--verde) 0%, var(--escuro) 100%);
+      padding: calc(env(safe-area-inset-top) + 18px) 16px 22px;
       position: relative;
       z-index: 10;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 24px -8px rgba(8, 16, 36, 0.35);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 88% -20%, rgba(245, 184, 46, 0.22), transparent 45%),
+        radial-gradient(circle at 10% 120%, rgba(99, 102, 241, 0.22), transparent 50%);
+      pointer-events: none;
     }
 
     .head-in {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      position: relative;
+      z-index: 1;
     }
 
     .head-esq {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .logo-moldura {
+      width: 50px;
+      height: 54px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
     .logo-brasao {
-      width: 48px;
+      width: 38px;
       height: auto;
-      flex: 0 0 auto;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
     }
 
     .marca {
       margin: 0;
       font-family: var(--fonte-destaque);
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.05;
+      line-height: 1.08;
     }
 
     .marca span {
@@ -124,115 +188,344 @@
       font-family: var(--fonte);
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      opacity: 0.8;
-      margin-bottom: 2px;
+      color: var(--ouro);
+      margin-bottom: 3px;
     }
 
     .head-dir {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       text-align: right;
       font-size: 13px;
       line-height: 1.3;
+      flex: 0 0 auto;
     }
 
-    .head-dir b {
+    .pilula-data {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .btn-atalho-topo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 184, 46, 0.18);
+      border: 1px solid rgba(245, 184, 46, 0.48);
+      color: #FFFBEB;
+      font-family: var(--fonte-destaque);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      min-height: 36px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--trans);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .btn-atalho-topo:hover {
+      background: rgba(245, 184, 46, 0.30);
+      transform: translateY(-1px);
+    }
+
+    .btn-atalho-topo svg {
+      width: 15px;
+      height: 15px;
+      color: var(--ouro);
+    }
+
+    @media (max-width: 440px) {
+      .btn-atalho-topo .txt-curto {
+        display: none;
+      }
+      .btn-atalho-topo {
+        padding: 8px 10px;
+      }
+      .pilula-data {
+        font-size: 11px;
+        padding: 5px 9px;
+      }
+    }
+
+    .usuario-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .usuario-box b {
       display: block;
       font-weight: 700;
-    }
-
-    .head-dir button {
-      background: none;
-      border: none;
-      color: rgba(255, 255, 255, 0.9);
-      font: inherit;
-      font-size: 12px;
-      text-decoration: underline;
-      padding: 12px 0 12px 16px;
-      min-height: 44px;
-      cursor: pointer;
-      transition: color 0.2s;
-    }
-
-    .head-dir button:hover {
+      font-size: 13px;
       color: #fff;
     }
 
-    nav.abas {
-      background: var(--escuro);
-      padding: 0 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    nav.abas .abas-in {
-      max-width: 560px;
-      margin: 0 auto;
-      display: flex;
-      gap: 4px;
-    }
-
-    nav.abas button {
-      flex: 1;
-      background: none;
-      border: none;
-      border-bottom: 3px solid transparent;
-      color: rgba(255, 255, 255, 0.6);
-      font-family: var(--fonte-destaque);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 14px 4px;
+    .btn-sair-topo {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      min-height: 34px;
+      border-radius: 999px;
       cursor: pointer;
       transition: var(--trans);
     }
 
+    .btn-sair-topo:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ── Navegação da Equipe (Segmented Pill Bar) ───────────────── */
+    nav.abas {
+      background: rgba(243, 246, 251, 0.85);
+      padding: 12px 16px 8px;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    nav.abas .abas-in {
+      max-width: 580px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4px;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 14px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    nav.abas button {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      color: var(--tinta-media);
+      font-family: var(--fonte-destaque);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 6px;
+      min-height: 40px;
+      cursor: pointer;
+      transition: var(--trans);
+      white-space: nowrap;
+    }
+
+    nav.abas button svg {
+      width: 15px;
+      height: 15px;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 430px) {
+      nav.abas button svg {
+        display: none;
+      }
+      nav.abas button {
+        font-size: 12.5px;
+        padding: 10px 4px;
+      }
+    }
+
     nav.abas button:hover {
-      color: rgba(255, 255, 255, 0.8);
+      color: var(--tinta);
     }
 
     nav.abas button[aria-selected=true] {
-      color: #fff;
-      border-bottom-color: var(--mostarda);
+      background: #FFFFFF;
+      color: var(--primaria);
+      box-shadow: 0 2px 8px rgba(15, 29, 61, 0.10), 0 1px 2px rgba(15, 29, 61, 0.06);
+    }
+
+    nav.abas button[aria-selected=true] svg {
+      opacity: 1;
+      color: var(--primaria);
     }
 
     main {
-      padding-top: 24px;
+      padding-top: 20px;
     }
 
+    /* ── Banner Inteligente de Atalho no Smartphone ─────────────── */
+    .cartao-atalho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 100%);
+      border: 1.5px solid var(--primaria-borda);
+      border-radius: var(--raio);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--sombra-suave);
+      animation: entrar 280ms var(--ease-saida);
+    }
+
+    .ca-esq {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ca-icone {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primaria);
+      color: var(--ouro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      box-shadow: 0 4px 10px rgba(29, 53, 122, 0.22);
+    }
+
+    .ca-texto b {
+      display: block;
+      font-family: var(--fonte-destaque);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--marinho);
+      line-height: 1.25;
+    }
+
+    .ca-texto span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--tinta-fraca);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .ca-acoes {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .btn-instalar-card {
+      background: var(--primaria);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: var(--fonte-destaque);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--trans);
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(29, 53, 122, 0.18);
+    }
+
+    .btn-instalar-card:hover {
+      background: var(--primaria-viva);
+      transform: translateY(-1px);
+    }
+
+    .btn-fechar-card {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--tinta-fraca);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-fechar-card:hover {
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--tinta);
+    }
+
+    /* ── Blocos e Cartões ───────────────────────────────────────── */
     .bloco {
-      background: var(--tampa);
-      border: 1px solid var(--linha);
+      background: var(--superficie);
+      border: 1px solid rgba(226, 232, 240, 0.9);
       border-radius: var(--raio);
       padding: 20px;
       margin-bottom: 16px;
       box-shadow: var(--sombra-suave);
-      transition: box-shadow 0.3s ease;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .bloco:hover {
       box-shadow: var(--sombra);
     }
 
+    .cab-bloco {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cab-bloco .rotulo {
+      margin: 0;
+    }
+
     .rotulo {
+      display: flex;
+      align-items: center;
+      gap: 7px;
       font-family: var(--fonte-destaque);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--tinta-fraca);
       margin: 0 0 12px;
+    }
+
+    .rotulo-badge {
+      font-family: var(--fonte);
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primaria);
+      background: var(--primaria-clara);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
     label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      color: var(--tinta-fraca);
-      margin: 0 0 8px;
+      color: var(--tinta-media);
+      margin: 0 0 7px;
     }
 
     input[type=text],
@@ -242,10 +535,11 @@
       width: 100%;
       font: inherit;
       font-size: 16px;
+      font-weight: 500;
       color: var(--tinta);
-      background: #f8fafc;
+      background: var(--superficie-suave);
       border: 1.5px solid var(--linha);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 14px 16px;
       transition: var(--trans);
     }
@@ -257,18 +551,23 @@
       -webkit-appearance: none;
     }
 
+    input::placeholder {
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
     input:focus,
     select:focus {
       outline: none;
-      border-color: var(--verde);
+      border-color: var(--primaria-viva);
       background: #fff;
-      box-shadow: 0 0 0 4px var(--verde-claro);
+      box-shadow: 0 0 0 4px var(--primaria-clara);
     }
 
     select {
       appearance: none;
       -webkit-appearance: none;
-      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="9"><path d="M1 1l6 6 6-6" stroke="%23637381" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="9"><path d="M1 1l6 6 6-6" stroke="%2364748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
       background-repeat: no-repeat;
       background-position: right 16px center;
       padding-right: 40px;
@@ -288,6 +587,7 @@
       gap: 12px;
     }
 
+    /* ── Seletores de Refeição ──────────────────────────────────── */
     .refeicoes {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -295,30 +595,58 @@
     }
 
     .ref {
+      position: relative;
       border: 1.5px solid var(--linha);
-      background: #f8fafc;
-      border-radius: 14px;
-      padding: 16px;
+      background: var(--superficie-suave);
+      border-radius: 15px;
+      padding: 15px 16px;
       cursor: pointer;
       font: inherit;
       text-align: left;
       color: var(--tinta);
       transition: var(--trans);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ref-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .ref b {
       display: block;
       font-family: var(--fonte-destaque);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
+    .ref-icone {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #E2E8F0;
+      color: var(--tinta-media);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--trans);
+    }
+
+    .ref-icone svg {
+      width: 16px;
+      height: 16px;
+    }
+
     .ref small {
       display: block;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--tinta-fraca);
-      margin-top: 4px;
+      font-weight: 500;
     }
 
     .ref small.urgente {
@@ -327,21 +655,30 @@
     }
 
     .ref:hover:not(:disabled) {
-      border-color: var(--verde);
+      border-color: var(--primaria-viva);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(14, 92, 63, 0.1);
+      box-shadow: 0 6px 16px rgba(29, 53, 122, 0.08);
     }
 
     .ref[aria-pressed=true] {
-      border-color: var(--verde);
-      background: var(--verde-claro);
-      box-shadow: 0 0 0 1px var(--verde);
+      border-color: var(--primaria);
+      background: var(--primaria-clara);
+      box-shadow: 0 0 0 1px var(--primaria), 0 6px 16px rgba(29, 53, 122, 0.10);
+    }
+
+    .ref[aria-pressed=true] b {
+      color: var(--marinho);
+    }
+
+    .ref[aria-pressed=true] .ref-icone {
+      background: var(--primaria);
+      color: var(--ouro);
     }
 
     .ref:disabled {
       opacity: 0.6;
       cursor: not-allowed;
-      background: #f1f5f9;
+      background: #F1F5F9;
     }
 
     .ref:disabled small {
@@ -349,26 +686,31 @@
       font-weight: 700;
     }
 
+    /* ── Botões Principais ──────────────────────────────────────── */
     .btn {
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
       width: 100%;
       font-family: var(--fonte-destaque);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
-      background: var(--verde);
+      background: linear-gradient(135deg, var(--primaria-viva) 0%, var(--primaria) 100%);
       color: #fff;
       border: none;
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 15px 18px;
+      min-height: 50px;
       cursor: pointer;
       transition: var(--trans);
-      box-shadow: 0 4px 12px rgba(14, 92, 63, 0.2);
+      box-shadow: 0 6px 16px -2px rgba(29, 53, 122, 0.28);
     }
 
     .btn:hover:not(:disabled) {
-      background: var(--verde-hover);
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(14, 92, 63, 0.3);
+      box-shadow: 0 10px 22px -3px rgba(29, 53, 122, 0.36);
+      filter: brightness(1.04);
     }
 
     .btn:active {
@@ -376,11 +718,32 @@
     }
 
     .btn:disabled {
-      background: var(--linha);
-      color: #94a3b8;
+      background: #E2E8F0;
+      color: #94A3B8;
       cursor: default;
       transform: none;
       box-shadow: none;
+      filter: none;
+    }
+
+    .btn-whats {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      box-shadow: 0 6px 16px -2px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-whats:hover:not(:disabled) {
+      box-shadow: 0 10px 22px -3px rgba(5, 150, 105, 0.36);
+    }
+
+    .btn-destaque-impr {
+      background: linear-gradient(135deg, var(--marinho) 0%, #1E293B 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 6px 16px -2px rgba(15, 23, 42, 0.22);
+    }
+
+    .btn-destaque-impr svg {
+      color: var(--ouro);
     }
 
     .pedir-grid {
@@ -393,82 +756,102 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
       padding: 18px 12px;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-ref .ref-titulo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 16.5px;
+      font-weight: 800;
     }
 
     .btn-ref small {
       font-family: var(--fonte);
       font-size: 12px;
       font-weight: 600;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .btn-ref small.urgente {
-      color: var(--mostarda);
+      color: var(--ouro);
       opacity: 1;
     }
 
     .dica {
       margin: 12px 0 0;
       text-align: center;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--tinta-fraca);
     }
 
     .btn-2 {
-      background: #fff;
+      background: #FFFFFF;
       color: var(--tinta);
       border: 1.5px solid var(--linha);
-      font-size: 15px;
-      padding: 14px;
-      box-shadow: var(--sombra-suave);
+      font-size: 14.5px;
+      padding: 13px 16px;
+      min-height: 46px;
+      box-shadow: var(--sombra-xs);
     }
 
     .btn-2:hover:not(:disabled) {
-      background: #f8fafc;
-      border-color: #cbd5e1;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      background: var(--superficie-suave);
+      border-color: var(--linha-forte);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      filter: none;
     }
 
     .btn-perigo {
-      background: #fff;
+      background: #FFFFFF;
       color: var(--alerta);
-      border: 1.5px solid #fecaca;
-      font-size: 15px;
-      padding: 14px;
+      border: 1.5px solid #FECACA;
+      font-size: 14.5px;
+      padding: 13px 16px;
+      min-height: 46px;
+      box-shadow: none;
     }
 
-    .btn-perigo:hover {
-      background: #fef2f2;
+    .btn-perigo:hover:not(:disabled) {
+      background: var(--alerta-claro);
       border-color: var(--alerta);
+      box-shadow: none;
+      filter: none;
     }
 
     .btn-mini {
       width: auto;
+      min-height: 36px;
       font-size: 13px;
       font-weight: 700;
-      padding: 8px 12px;
-      border-radius: 9px;
+      padding: 7px 13px;
+      border-radius: 10px;
       box-shadow: none;
     }
 
     .linha-btn {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
+      gap: 10px;
+      margin-top: 12px;
     }
 
+    /* ── Ficha / Ticket Confirmado ──────────────────────────────── */
     .ficha {
-      background: #fff;
+      background: #FFFFFF;
       border: 1px solid var(--linha);
-      border-radius: var(--raio);
+      border-radius: var(--raio-lg);
       box-shadow: var(--sombra);
       overflow: hidden;
       margin-bottom: 16px;
       transition: var(--trans);
+      position: relative;
     }
 
     .ficha:hover {
@@ -476,9 +859,9 @@
     }
 
     .ficha-topo {
-      background: var(--escuro);
+      background: linear-gradient(135deg, var(--marinho) 0%, var(--primaria) 100%);
       color: #fff;
-      padding: 12px 20px;
+      padding: 13px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -488,8 +871,15 @@
       font-family: var(--fonte-destaque);
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+    }
+
+    .ficha-topo .ficha-hora {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
     }
 
     .ficha-corpo {
@@ -501,18 +891,18 @@
 
     .ficha-selo {
       flex: 0 0 auto;
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      background: var(--mostarda);
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--fonte-destaque);
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 800;
-      color: var(--escuro);
-      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -4px rgba(5, 150, 105, 0.4);
     }
 
     .ficha-corpo h2 {
@@ -521,78 +911,103 @@
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--tinta);
     }
 
     .ficha-corpo p {
       margin: 0;
       color: var(--tinta-fraca);
-      font-size: 15px;
+      font-size: 14.5px;
+      font-weight: 600;
     }
 
     .picote {
+      position: relative;
       border-top: 2px dashed var(--linha);
       margin: 0 20px;
-      opacity: 0.6;
+    }
+
+    .picote::before,
+    .picote::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--fundo);
+      border: 1px solid var(--linha);
+    }
+
+    .picote::before {
+      left: -30px;
+    }
+
+    .picote::after {
+      right: -30px;
     }
 
     .ficha-pe {
       padding: 16px 20px;
+      background: var(--superficie-suave);
     }
 
+    /* ── Placar / Métricas Hero ─────────────────────────────────── */
     .placar {
-      background: linear-gradient(135deg, var(--escuro) 0%, #1a362c 100%);
+      background: linear-gradient(135deg, var(--marinho-escuro) 0%, var(--marinho) 45%, var(--primaria) 100%);
       color: #fff;
-      border-radius: var(--raio);
+      border-radius: var(--raio-lg);
       padding: 24px;
       margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(9, 44, 30, 0.4);
+      box-shadow: 0 14px 30px -8px rgba(15, 29, 61, 0.45);
       position: relative;
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .placar::after {
       content: '';
       position: absolute;
-      top: -50%;
-      right: -20%;
-      width: 200px;
-      height: 200px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      top: -40%;
+      right: -15%;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(245, 184, 46, 0.18) 0%, transparent 70%);
       border-radius: 50%;
       pointer-events: none;
     }
 
     .placar .rotulo {
-      color: rgba(255, 255, 255, 0.7);
-      margin-bottom: 8px;
+      color: var(--ouro);
+      margin-bottom: 10px;
     }
 
     .placar-num {
       font-family: var(--fonte-destaque);
-      font-size: 72px;
+      font-size: 68px;
       font-weight: 800;
-      line-height: 0.9;
+      line-height: 0.92;
       letter-spacing: -0.05em;
       font-variant-numeric: tabular-nums;
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
     .placar-num small {
       display: block;
       font-family: var(--fonte);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       letter-spacing: 0;
-      opacity: 0.8;
-      margin-top: 12px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 10px;
     }
 
     .risco {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 20px;
-      min-height: 28px;
+      margin-top: 18px;
+      min-height: 26px;
     }
 
     .grupo {
@@ -604,10 +1019,10 @@
     .grupo i {
       display: block;
       width: 4px;
-      height: 28px;
-      background: var(--mostarda);
+      height: 26px;
+      background: var(--ouro);
       border-radius: 2px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
     }
 
     .grupo.cheio::after {
@@ -615,17 +1030,19 @@
       position: absolute;
       left: -4px;
       right: -4px;
-      top: 12px;
+      top: 11px;
       height: 4px;
-      background: var(--mostarda);
+      background: #FFF;
       border-radius: 2px;
-      transform: rotate(-15deg);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transform: rotate(-16deg);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
     }
 
+    /* ── Tabelas e Listas ───────────────────────────────────────── */
     .tab {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       padding: 12px 0;
       border-bottom: 1px solid var(--linha);
@@ -634,21 +1051,52 @@
 
     .tab:last-child {
       border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .tab span {
+      font-weight: 600;
+      color: var(--tinta);
     }
 
     .tab b {
       font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      color: var(--verde);
+      font-weight: 800;
+      color: var(--primaria);
+      background: var(--primaria-clara);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .tab b small {
+      color: var(--tinta-fraca);
+    }
+
+    /* Barra de progresso de entrega */
+    .barra-entrega {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .barra-entrega-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primaria-viva), var(--sucesso));
+      border-radius: 999px;
+      transition: width 300ms var(--ease-saida);
     }
 
     .item {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 14px 0;
+      padding: 13px 0;
       border-bottom: 1px solid var(--linha);
-      transition: opacity 0.2s;
+      transition: opacity 0.2s, background-color 0.2s;
     }
 
     .item:last-child {
@@ -657,7 +1105,7 @@
     }
 
     .item.pronto {
-      opacity: 0.5;
+      opacity: 0.55;
     }
 
     .item.pronto .item-nome {
@@ -671,28 +1119,58 @@
     }
 
     .item-nome {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
+      color: var(--tinta);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-lote {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--ouro-claro);
+      color: var(--ouro-texto);
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex: 0 0 auto;
     }
 
     .item-sub {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--tinta-fraca);
       margin-top: 2px;
+    }
+
+    .item-qtd-pill {
+      font-family: var(--fonte-destaque);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primaria);
+      background: var(--primaria-clara);
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 auto;
     }
 
     .marcar {
       flex: 0 0 auto;
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      border: 2px solid var(--linha);
+      border-radius: 13px;
+      border: 2px solid var(--linha-forte);
       background: #fff;
       cursor: pointer;
-      font-size: 20px;
+      font-size: 19px;
+      font-weight: 800;
       color: transparent;
       line-height: 1;
       padding: 0;
@@ -702,35 +1180,48 @@
       justify-content: center;
     }
 
+    .marcar:hover {
+      border-color: var(--sucesso);
+    }
+
     .marcar[aria-pressed=true] {
-      background: var(--verde);
-      border-color: var(--verde);
+      background: var(--sucesso);
+      border-color: var(--sucesso);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(14, 92, 63, 0.3);
-      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.30);
+      transform: scale(1.04);
     }
 
     .grupo-setor {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-family: var(--fonte-destaque);
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--verde);
-      padding: 20px 0 6px;
-      border-bottom: 2px solid var(--verde);
-      margin-top: 8px;
+      color: var(--primaria);
+      background: var(--primaria-clara);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-top: 14px;
+      margin-bottom: 4px;
+    }
+
+    .grupo-setor:first-child {
+      margin-top: 4px;
     }
 
     .vazio {
       margin: 0;
       color: var(--tinta-fraca);
-      font-size: 15px;
-      background: #f8fafc;
-      padding: 20px;
-      border-radius: 12px;
+      font-size: 14.5px;
+      background: var(--superficie-suave);
+      padding: 22px 18px;
+      border-radius: 14px;
       text-align: center;
-      border: 1px dashed var(--linha);
+      border: 1.5px dashed var(--linha-forte);
     }
 
     .cracha {
@@ -739,73 +1230,54 @@
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 6px;
-      background: var(--escuro);
-      color: #fff;
-      margin-left: 8px;
+      background: var(--marinho);
+      color: var(--ouro);
+      margin-left: 6px;
       vertical-align: 1px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
     }
 
+    /* ── Controles de Quantidade e Setores ──────────────────────── */
     .qtd-btn {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
-      border: none;
+      border: 1px solid var(--primaria-borda);
       background: #fff;
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--verde);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--primaria);
       cursor: pointer;
       line-height: 1;
       flex: 0 0 auto;
-      box-shadow: var(--sombra-suave);
+      box-shadow: var(--sombra-xs);
       transition: var(--trans);
     }
 
     .qtd-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      color: var(--verde-hover);
-    }
-
-    .qtd-btn:active {
-      background: var(--verde-claro);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(29, 53, 122, 0.12);
+      background: #fff;
     }
 
     .qtd-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
       box-shadow: none;
-      background: transparent;
-      border: 1px solid var(--linha);
     }
 
     .qtd-num {
       font-family: var(--fonte-destaque);
-      font-size: 40px;
+      font-size: 34px;
       font-weight: 800;
-      min-width: 60px;
+      min-width: 50px;
       text-align: center;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.04em;
-      color: var(--tinta);
+      color: var(--marinho);
     }
 
-    .item-qtd {
-      font-family: var(--fonte-destaque);
-      font-size: 20px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--verde);
-      flex: 0 0 auto;
-      background: var(--verde-claro);
-      padding: 4px 12px;
-      border-radius: 8px;
-    }
-
-    /* ── botões de setor ─────────────────────────────────────── */
     .setores-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -813,148 +1285,260 @@
     }
 
     .setor-btn {
+      position: relative;
       border: 1.5px solid var(--linha);
-      background: #fff;
-      border-radius: 12px;
-      padding: 16px 8px;
+      background: var(--superficie-suave);
+      border-radius: 13px;
+      padding: 15px 8px;
       font-family: var(--fonte-destaque);
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--tinta-fraca);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--tinta-media);
       cursor: pointer;
       text-align: center;
       line-height: 1.2;
       transition: var(--trans);
-      box-shadow: var(--sombra-suave);
     }
 
     .setor-btn:hover:not([aria-pressed=true]) {
-      border-color: #cbd5e1;
+      border-color: var(--primaria-borda);
+      background: #fff;
       color: var(--tinta);
       transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
     }
 
     .setor-btn[aria-pressed=true] {
-      border-color: var(--verde);
-      background: var(--verde);
+      border-color: var(--primaria);
+      background: var(--primaria);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(14, 92, 63, 0.3);
+      box-shadow: 0 6px 14px rgba(29, 53, 122, 0.28);
       transform: scale(1.02);
     }
 
-    /* ── lista montada pela permanência ─────────────────────── */
+    .setor-qtd-badge {
+      display: block;
+      font-family: var(--fonte);
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 3px;
+      opacity: 0.85;
+    }
+
+    /* ── Lista Montada e Resumo na Permanência ──────────────────── */
     .lista-perm {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 9px;
     }
 
     .lista-perm-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      background: #fff;
+      background: var(--superficie-suave);
       border: 1px solid var(--linha);
-      border-radius: 14px;
-      padding: 14px 20px;
-      box-shadow: var(--sombra-suave);
+      border-radius: 13px;
+      padding: 11px 14px 11px 16px;
     }
 
     .lp-setor {
       flex: 1;
       font-family: var(--fonte-destaque);
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--tinta);
     }
 
     .lp-qtd {
       font-family: var(--fonte-destaque);
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      color: var(--verde);
-      min-width: 32px;
+      color: var(--primaria);
+      min-width: 36px;
       text-align: center;
-      background: var(--verde-claro);
+      background: var(--primaria-clara);
       padding: 4px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
     }
 
     .lp-del {
       background: none;
       border: none;
       color: var(--tinta-fraca);
-      font-size: 24px;
+      font-size: 22px;
       cursor: pointer;
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       padding: 0;
       line-height: 1;
-      opacity: 0.6;
       transition: var(--trans);
-      border-radius: 50%;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .lp-del:hover {
       color: var(--alerta);
-      opacity: 1;
-      background: #fef2f2;
+      background: var(--alerta-claro);
     }
 
-    /* ── controles de qtd inline (permanência) ───────────────── */
     .perm-controles {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 16px;
-      padding: 16px;
-      background: var(--verde-claro);
-      border: 1.5px solid var(--verde);
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--primaria-clara);
+      border: 1.5px solid var(--primaria-borda);
       border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(14, 92, 63, 0.1);
     }
 
     .setor-label {
-      flex: 1;
+      flex: 1 1 80px;
       font-family: var(--fonte-destaque);
       font-size: 16px;
       font-weight: 800;
-      color: var(--verde);
+      color: var(--marinho);
     }
 
+    /* Card Colapsável de Relatório e Impressão na Permanência */
+    .bloco-impressao-perm {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1.5px solid var(--primaria-borda);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .acordeao-gatilho {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      transition: background-color 180ms ease;
+    }
+
+    .acordeao-gatilho:hover {
+      background: rgba(238, 242, 255, 0.5);
+    }
+
+    .acordeao-gatilho .rotulo {
+      margin: 0;
+      color: var(--marinho);
+    }
+
+    .acordeao-dir {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .acordeao-seta {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primaria-clara);
+      color: var(--primaria);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 220ms var(--ease-saida), background-color 180ms ease;
+    }
+
+    .acordeao-seta svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .acordeao-gatilho[aria-expanded="true"] .acordeao-seta {
+      transform: rotate(180deg);
+      background: var(--primaria);
+      color: #fff;
+    }
+
+    .acordeao-corpo {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--linha);
+      padding-top: 16px;
+      animation: entrar 200ms var(--ease-saida);
+    }
+
+    .resumo-perm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .rp-pill {
+      background: var(--superficie-suave);
+      border: 1px solid var(--linha);
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .rp-pill.ativo {
+      background: var(--primaria-clara);
+      border-color: var(--primaria-borda);
+    }
+
+    .rp-pill span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tinta-fraca);
+    }
+
+    .rp-pill b {
+      display: block;
+      font-family: var(--fonte-destaque);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--marinho);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Avisos, Rodapé, Login e Modal ──────────────────────────── */
     .aviso {
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px 16px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       margin-bottom: 16px;
       border: 1.5px solid;
       display: flex;
-      align-items: center;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .aviso::before {
       content: '';
       flex: 0 0 18px;
       height: 18px;
+      margin-top: 2px;
       background: currentColor;
       -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>') center / contain no-repeat;
       mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>') center / contain no-repeat;
     }
 
     .aviso-amarelo {
-      background: #fffbeb;
-      border-color: #fde68a;
-      color: #92400e;
-    }
-
-    .aviso-erro {
-      background: #fef2f2;
-      border-color: #fecaca;
-      color: #991b1b;
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      color: #92400E;
     }
 
     .rodape {
@@ -962,42 +1546,53 @@
       font-size: 14px;
       color: var(--tinta-fraca);
       margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
     }
 
     .rodape button {
-      background: none;
-      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--linha);
+      border-radius: 999px;
       font-family: var(--fonte-destaque);
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--tinta-fraca);
-      text-decoration: underline;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--tinta-media);
       cursor: pointer;
-      padding: 8px;
-      transition: color 0.2s;
+      padding: 9px 16px;
+      transition: var(--trans);
     }
 
     .rodape button:hover {
-      color: var(--tinta);
+      background: #fff;
+      color: var(--primaria);
+      border-color: var(--primaria-borda);
+      box-shadow: var(--sombra-xs);
     }
 
     .login-topo {
       text-align: center;
-      padding: 56px 0 32px;
+      padding: 48px 0 28px;
     }
 
     .login-topo h1 {
       margin: 0;
       font-family: var(--fonte-destaque);
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 800;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.03em;
+      color: var(--marinho);
     }
 
     .login-topo p {
-      margin: 8px 0 0;
+      margin: 6px 0 0;
       color: var(--tinta-fraca);
-      font-size: 16px;
+      font-size: 15px;
     }
 
     .login-selo {
@@ -1005,28 +1600,168 @@
       height: auto;
       margin: 0 auto 16px;
       display: block;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+      filter: drop-shadow(0 6px 14px rgba(15, 29, 61, 0.18));
     }
 
+    /* ── Modal Guia de Atalho no Smartphone ─────────────────────── */
+    .modal-fundo {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(8, 16, 36, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 180ms ease;
+    }
+
+    @media (min-width: 560px) {
+      .modal-fundo {
+        align-items: center;
+      }
+    }
+
+    .modal-caixa {
+      width: 100%;
+      max-width: 460px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--sombra-flutuante);
+      animation: subirModal 240ms var(--ease-saida);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    .modal-cab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-cab-esq {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-cab-esq img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .modal-cab h2 {
+      margin: 0;
+      font-family: var(--fonte-destaque);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--marinho);
+    }
+
+    .modal-cab p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--tinta-fraca);
+    }
+
+    .abas-so {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .abas-so button {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      padding: 9px;
+      font-family: var(--fonte-destaque);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tinta-fraca);
+      cursor: pointer;
+      transition: var(--trans);
+    }
+
+    .abas-so button[aria-selected=true] {
+      background: #fff;
+      color: var(--primaria);
+      box-shadow: var(--sombra-xs);
+    }
+
+    .passos-atalho {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .passo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--superficie-suave);
+      border: 1px solid var(--linha);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .passo-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--primaria);
+      color: var(--ouro);
+      font-family: var(--fonte-destaque);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .passo-item div {
+      font-size: 14px;
+      color: var(--tinta-media);
+      line-height: 1.45;
+    }
+
+    .passo-item b {
+      color: var(--tinta);
+    }
+
+    /* ── Toast ──────────────────────────────────────────────────── */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(32px + env(safe-area-inset-bottom));
+      bottom: calc(28px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(20px);
-      z-index: 60;
-      background: var(--tinta);
+      z-index: 95;
+      background: var(--marinho-escuro);
       color: #fff;
-      padding: 14px 24px;
+      padding: 13px 22px;
       border-radius: 999px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 14px 30px -5px rgba(8, 16, 36, 0.5);
       opacity: 0;
       pointer-events: none;
       transition: opacity 150ms ease-in, transform 150ms ease-in;
       max-width: 88vw;
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .toast.ver {
@@ -1035,11 +1770,21 @@
       transition: opacity 200ms ease-out, transform 300ms var(--ease-pop);
     }
 
-    /* telas e painéis entram com um leve deslizar ao aparecer */
     @keyframes entrar {
       from {
         opacity: 0;
         transform: translateY(8px);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+    }
+
+    @keyframes subirModal {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
       }
     }
 
@@ -1057,16 +1802,14 @@
     #resultadoHistorico,
     #listaPermBox,
     #permControles {
-      animation: entrar 250ms var(--ease-saida);
+      animation: entrar 240ms var(--ease-saida);
     }
 
     .ficha-selo {
-      animation: selo 400ms var(--ease-pop) 120ms backwards;
+      animation: selo 400ms var(--ease-pop) 100ms backwards;
     }
 
-    /* no celular o :hover "gruda" depois do toque — sem pulinhos */
     @media (hover: none) {
-
       .bloco:hover,
       .ficha:hover,
       .ref:hover:not(:disabled),
@@ -1087,7 +1830,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-
       *,
       *::before,
       *::after {
@@ -1097,29 +1839,280 @@
     }
 
     :focus-visible {
-      outline: 3px solid var(--mostarda);
+      outline: 3px solid var(--ouro);
       outline-offset: 2px;
     }
 
-    @media print {
+    /* =====================================================================
+       FOLHA OFICIAL DE IMPRESSÃO (Permanência Operador / Motorista / Histórico)
+       ===================================================================== */
+    #folhaImpressao {
+      display: none;
+    }
 
-      header,
-      nav.abas,
-      .btn,
-      .linha-btn,
-      .rodape,
-      .marcar,
-      .placar::after {
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 11mm 12mm;
+      }
+
+      html,
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #000000 !important;
+        font-size: 11pt;
+        line-height: 1.35;
+        min-height: auto;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      /* Oculta toda a interface interativa do app na impressão */
+      #telaPedido,
+      #telaLogin,
+      #appEquipe,
+      #modalAtalho,
+      #toast {
         display: none !important;
       }
 
-      body {
-        background: #fff;
+      #folhaImpressao {
+        display: block !important;
+        width: 100%;
+        color: #0F172A;
+        font-family: 'Inter', Arial, sans-serif;
       }
 
-      .bloco {
-        box-shadow: none;
-        border-color: #000;
+      .imp-cabecalho {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 2.5px solid #0F1D3D;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+
+      .imp-cab-esq {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .imp-cab-esq img {
+        width: 48px;
+        height: auto;
+      }
+
+      .imp-org {
+        font-size: 8.5pt;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #334155;
+      }
+
+      .imp-titulo {
+        margin: 2px 0 0;
+        font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+        font-size: 15.5pt;
+        font-weight: 800;
+        color: #0F1D3D;
+        letter-spacing: -0.02em;
+      }
+
+      .imp-sub {
+        font-size: 9.5pt;
+        color: #334155;
+        margin-top: 2px;
+        font-weight: 600;
+      }
+
+      .imp-total-box {
+        border: 2px solid #0F1D3D;
+        border-radius: 10px;
+        padding: 7px 16px;
+        text-align: center;
+        background: #F8FAFC;
+        min-width: 125px;
+      }
+
+      .imp-total-box span {
+        display: block;
+        font-size: 7.5pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #334155;
+      }
+
+      .imp-total-box strong {
+        display: block;
+        font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+        font-size: 24pt;
+        font-weight: 800;
+        line-height: 1.05;
+        color: #0F1D3D;
+      }
+
+      .imp-total-box small {
+        display: block;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #475569;
+      }
+
+      .imp-meta-bar {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        background: #F1F5F9;
+        border: 1px solid #CBD5E1;
+        border-radius: 7px;
+        padding: 7px 12px;
+        font-size: 9pt;
+        margin-bottom: 14px;
+      }
+
+      .imp-meta-bar div b {
+        color: #0F1D3D;
+      }
+
+      .imp-secao-titulo {
+        font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+        font-size: 9.5pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #0F1D3D;
+        margin: 0 0 6px;
+        padding-bottom: 3px;
+        border-bottom: 1.5px solid #94A3B8;
+      }
+
+      /* Grade Resumo por Setor */
+      .imp-grade-setores {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 16px;
+        font-size: 9.5pt;
+      }
+
+      .imp-grade-setores th,
+      .imp-grade-setores td {
+        border: 1px solid #94A3B8;
+        padding: 5px 8px;
+        text-align: center;
+      }
+
+      .imp-grade-setores th {
+        background: #E2E8F0;
+        font-weight: 800;
+        color: #0F1D3D;
+        font-size: 8.5pt;
+        text-transform: uppercase;
+      }
+
+      .imp-grade-setores td {
+        font-weight: 700;
+        font-size: 11pt;
+      }
+
+      .imp-grade-setores td.zero {
+        color: #94A3B8;
+        font-weight: 400;
+      }
+
+      /* Tabela Nominal / Conferência de Entrega */
+      .imp-tabela {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 14px;
+        font-size: 9.5pt;
+      }
+
+      .imp-tabela th {
+        background: #0F1D3D;
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 8.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 6px 8px;
+        text-align: left;
+        border: 1px solid #0F1D3D;
+      }
+
+      .imp-tabela td {
+        border: 1px solid #CBD5E1;
+        padding: 6px 8px;
+        vertical-align: middle;
+      }
+
+      .imp-tabela tr.imp-linha-setor td {
+        background: #E2E8F0;
+        font-weight: 800;
+        color: #0F1D3D;
+        font-size: 9.5pt;
+        padding: 5px 8px;
+        border-top: 1.5px solid #64748B;
+        border-bottom: 1px solid #64748B;
+      }
+
+      .imp-tabela tr {
+        page-break-inside: avoid;
+      }
+
+      .imp-check {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 1.5px solid #0F172A;
+        border-radius: 3px;
+        text-align: center;
+        line-height: 12px;
+        font-size: 10pt;
+        font-weight: 800;
+      }
+
+      .imp-assinatura-linha {
+        min-width: 130px;
+        color: #94A3B8;
+      }
+
+      .imp-aviso-rascunho {
+        border: 1.5px dashed #B45309;
+        background: #FFFBEB;
+        color: #92400E;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 8.5pt;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .imp-rodape-assinaturas {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+        margin-top: 26px;
+        page-break-inside: avoid;
+      }
+
+      .imp-ass-campo {
+        text-align: center;
+        padding-top: 22px;
+        border-top: 1px solid #334155;
+        font-size: 8.5pt;
+        color: #334155;
+      }
+
+      .imp-ass-campo b {
+        display: block;
+        color: #0F172A;
+        font-size: 9pt;
       }
     }
   </style>
@@ -1132,38 +2125,110 @@
     <header>
       <div class="head-in">
         <div class="head-esq">
-          <img class="logo-brasao" src="logo.png" alt="Brasão DTCEA-SM">
-          <h1 class="marca"><span id="nomeUnidade">Pedidos de</span>Marmita</h1>
+          <div class="logo-moldura">
+            <img class="logo-brasao" src="logo.png" alt="Brasão DTCEA-SM">
+          </div>
+          <h1 class="marca"><span id="nomeUnidade">DTCEA-SM</span>Marmitas</h1>
         </div>
-        <div class="head-dir" id="dataTopo">—</div>
+        <div class="head-dir">
+          <span class="pilula-data" id="dataTopo">—</span>
+          <button type="button" class="btn-atalho-topo" data-abrir-atalho title="Criar atalho no celular">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <path d="M12 18h.01"></path>
+              <path d="M12 7v6"></path>
+              <path d="M9.5 10.5 12 13l2.5-2.5"></path>
+            </svg>
+            <span class="txt-curto">Instalar App</span>
+          </button>
+        </div>
       </div>
     </header>
 
     <main class="wrap">
+      <!-- Banner de atalho no smartphone -->
+      <div id="bannerAtalho" class="cartao-atalho oculto">
+        <div class="ca-esq">
+          <div class="ca-icone" aria-hidden="true">
+            <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <path d="M12 18h.01"></path>
+              <path d="M9 10l3 3 3-3"></path>
+              <path d="M12 6v7"></path>
+            </svg>
+          </div>
+          <div class="ca-texto">
+            <b>Atalho na tela do celular</b>
+            <span>Abra em 1 toque, em tela cheia, como aplicativo.</span>
+          </div>
+        </div>
+        <div class="ca-acoes">
+          <button type="button" class="btn-instalar-card" data-abrir-atalho>Criar atalho</button>
+          <button type="button" class="btn-fechar-card" id="fecharBannerAtalho" aria-label="Dispensar">×</button>
+        </div>
+      </div>
+
       <div id="avisoModo" class="aviso aviso-amarelo oculto"></div>
       <div id="fichaBox" class="oculto"></div>
-      <p class="vazio" id="carregando" role="status">Carregando…</p>
+      <p class="vazio" id="carregando" role="status">Conectando ao sistema…</p>
 
       <form id="formPedido" class="oculto">
         <div class="bloco">
-          <label class="rotulo" for="nome">Seu nome</label>
-          <input type="text" id="nome" autocomplete="name" placeholder="Nome de guerra" maxlength="60"
+          <label class="rotulo" for="nome">
+            <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Identificação
+          </label>
+          <input type="text" id="nome" autocomplete="name" placeholder="Posto/Grad e Nome de guerra (ex.: 2S Silva)" maxlength="60"
             enterkeyhint="done" required>
         </div>
 
         <div class="bloco">
-          <p class="rotulo" id="rotSetor">Setor</p>
+          <p class="rotulo" id="rotSetor">
+            <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            Seu Setor
+          </p>
           <div class="setores-grid" id="setoresGrid" role="group" aria-labelledby="rotSetor"></div>
         </div>
 
         <div class="pedir-grid">
-          <button type="button" class="btn btn-ref" data-ref="almoco">Pedir almoço<small></small></button>
-          <button type="button" class="btn btn-ref" data-ref="janta">Pedir janta<small></small></button>
+          <button type="button" class="btn btn-ref" data-ref="almoco">
+            <span class="ref-titulo">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <span>Pedir almoço</span>
+            </span>
+            <small></small>
+          </button>
+          <button type="button" class="btn btn-ref" data-ref="janta">
+            <span class="ref-titulo">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span>Pedir janta</span>
+            </span>
+            <small></small>
+          </button>
         </div>
         <p class="dica" id="dicaPedido" role="status"></p>
       </form>
 
-      <p class="rodape"><button type="button" id="irEquipe">Sou motorista ou administrador</button></p>
+      <div class="rodape">
+        <button type="button" id="irEquipe">
+          <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Área da Permanência · Motorista · Admin
+        </button>
+      </div>
     </main>
   </section>
 
@@ -1172,21 +2237,23 @@
     <div class="wrap">
       <div class="login-topo">
         <img class="login-selo" src="logo.png" alt="Brasão DTCEA-SM">
-        <h1>Área da equipe</h1>
-        <p>Login do motorista ou administrador</p>
+        <h1>Área da Equipe</h1>
+        <p>Permanência Operador, Motorista ou Administrador</p>
       </div>
       <form id="formLogin" class="bloco">
         <div class="campo">
           <label for="usuario">Usuário</label>
-          <input type="text" id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+          <input type="text" id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Digite seu usuário" required>
         </div>
         <div class="campo">
           <label for="senha">Senha</label>
-          <input type="password" id="senha" autocomplete="current-password" required>
+          <input type="password" id="senha" autocomplete="current-password" placeholder="••••••••" required>
         </div>
-        <button type="submit" class="btn" id="btnEntrar">Entrar</button>
+        <button type="submit" class="btn" id="btnEntrar">Entrar no painel</button>
       </form>
-      <p class="rodape"><button type="button" id="voltarPedido">Voltar para o pedido</button></p>
+      <div class="rodape">
+        <button type="button" id="voltarPedido">← Voltar para o pedido individual</button>
+      </div>
     </div>
   </section>
 
@@ -1195,93 +2262,261 @@
     <header>
       <div class="head-in">
         <div class="head-esq">
-          <img class="logo-brasao" src="logo.png" alt="Brasão DTCEA-SM">
-          <h1 class="marca"><span id="nomeUnidade2">Pedidos de</span>Marmita</h1>
+          <div class="logo-moldura">
+            <img class="logo-brasao" src="logo.png" alt="Brasão DTCEA-SM">
+          </div>
+          <h1 class="marca"><span id="nomeUnidade2">DTCEA-SM</span>Marmitas</h1>
         </div>
-        <div class="head-dir"><b id="euNome">—</b><button type="button" id="btnSair">Sair</button></div>
+        <div class="head-dir">
+          <button type="button" class="btn-atalho-topo" data-abrir-atalho title="Criar atalho no celular">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <path d="M12 18h.01"></path>
+              <path d="M12 7v6"></path>
+              <path d="M9.5 10.5 12 13l2.5-2.5"></path>
+            </svg>
+            <span class="txt-curto">Atalho</span>
+          </button>
+          <div class="usuario-box">
+            <b id="euNome">—</b>
+          </div>
+          <button type="button" class="btn-sair-topo" id="btnSair">Sair</button>
+        </div>
       </div>
     </header>
+
     <nav class="abas">
       <div class="abas-in">
-        <button type="button" data-tela="permanencia" aria-selected="true">Permanência</button>
-        <button type="button" data-tela="painel" aria-selected="false">Painel</button>
-        <button type="button" data-tela="historico" aria-selected="false">Histórico</button>
-        <button type="button" data-tela="admin" aria-selected="false" id="abaAdmin">Administração</button>
+        <button type="button" data-tela="permanencia" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            <path d="M9 14l2 2 4-4"></path>
+          </svg>
+          Permanência
+        </button>
+        <button type="button" data-tela="painel" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          Painel
+        </button>
+        <button type="button" data-tela="historico" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Histórico
+        </button>
+        <button type="button" data-tela="admin" aria-selected="false" id="abaAdmin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Equipe
+        </button>
       </div>
     </nav>
 
     <main class="wrap">
 
-      <!-- ---------- PERMANÊNCIA ---------- -->
+      <!-- ---------- PERMANÊNCIA OPERADOR ---------- -->
       <section id="telaPermanencia">
         <div class="bloco">
-          <p class="rotulo">Refeição</p>
+          <div class="cab-bloco">
+            <p class="rotulo">Refeição em operação</p>
+            <span class="rotulo-badge" id="permDataHoje">—</span>
+          </div>
           <div class="refeicoes">
-            <button type="button" class="ref ppref" data-ref="almoco" aria-pressed="true"><b>Almoço</b><small
-                id="pprefAlmoco"></small></button>
-            <button type="button" class="ref ppref" data-ref="janta" aria-pressed="false"><b>Janta</b><small
-                id="pprefJanta"></small></button>
+            <button type="button" class="ref ppref" data-ref="almoco" aria-pressed="true">
+              <div class="ref-topo">
+                <b>Almoço</b>
+                <span class="ref-icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                  </svg>
+                </span>
+              </div>
+              <small id="pprefAlmoco"></small>
+            </button>
+            <button type="button" class="ref ppref" data-ref="janta" aria-pressed="false">
+              <div class="ref-topo">
+                <b>Janta</b>
+                <span class="ref-icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                  </svg>
+                </span>
+              </div>
+              <small id="pprefJanta"></small>
+            </button>
           </div>
         </div>
 
         <div class="bloco">
-          <p class="rotulo">Adicionar setor à lista</p>
+          <p class="rotulo">Lançar quantitativo por setor</p>
           <div class="setores-grid" id="setoresPermGrid"></div>
           <div class="perm-controles" id="permControles" style="display:none">
             <span class="setor-label" id="permSetorLabel">—</span>
             <button type="button" class="qtd-btn" id="permMenos" aria-label="Diminuir">−</button>
             <div class="qtd-num" id="permQtdNum">1</div>
             <button type="button" class="qtd-btn" id="permMais" aria-label="Aumentar">+</button>
-            <button type="button" class="btn btn-2" style="width:auto;padding:12px 16px"
-              id="permAdicionar">Adicionar</button>
+            <button type="button" class="btn" style="width:auto;padding:11px 18px;min-height:46px"
+              id="permAdicionar">Incluir</button>
           </div>
         </div>
 
-        <div id="listaPermBox" class="oculto">
+        <div id="listaPermBox" class="oculto" style="margin-bottom:16px">
           <div class="bloco">
-            <p class="rotulo">Lista montada <span id="permTotal"
-                style="float:right;letter-spacing:0;text-transform:none;font-size:13px;font-weight:700;color:var(--verde)"></span>
-            </p>
+            <div class="cab-bloco">
+              <p class="rotulo">Lote em montagem</p>
+              <span class="rotulo-badge" id="permTotal"></span>
+            </div>
             <div class="lista-perm" id="listaPerm"></div>
           </div>
-          <button type="button" class="btn" id="btnEnviarPerm">Confirmar todos os pedidos</button>
-          <button type="button" class="btn btn-2" style="margin-top:8px" id="btnLimparPerm">Limpar lista</button>
+          <button type="button" class="btn" id="btnEnviarPerm">
+            <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Confirmar todos os pedidos
+          </button>
+          <button type="button" class="btn btn-2" style="margin-top:8px" id="btnLimparPerm">Limpar rascunho</button>
+        </div>
+
+        <!-- Central de Relatório e Impressão Direta do Permanência Operador (Colapsável) -->
+        <div class="bloco bloco-impressao-perm">
+          <button type="button" class="acordeao-gatilho" id="btnToggleRelatorioPerm" aria-expanded="false" aria-controls="corpoRelatorioPerm">
+            <span class="rotulo">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Relatório do Dia &amp; Impressão
+            </span>
+            <span class="acordeao-dir">
+              <span class="rotulo-badge" id="permTotalConfirmado">0 marmitas</span>
+              <span class="acordeao-seta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </span>
+          </button>
+
+          <div class="acordeao-corpo oculto" id="corpoRelatorioPerm">
+            <div class="resumo-perm-grid" id="resumoPermSetores"></div>
+
+            <button type="button" class="btn btn-destaque-impr" id="btnImprimirPerm">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Imprimir Lista de Marmitas
+            </button>
+            <div class="linha-btn">
+              <button type="button" class="btn btn-whats" id="btnWhatsPerm">
+                <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                WhatsApp
+              </button>
+              <button type="button" class="btn btn-2" id="btnCopiarPerm">
+                <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copiar Lista
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- ---------- PAINEL DO MOTORISTA ---------- -->
       <section id="telaPainel" class="oculto">
         <div class="bloco">
-          <p class="rotulo">Data e refeição</p>
-          <p style="margin:0 0 10px;font-size:15px;font-weight:600" id="painelData"></p>
+          <div class="cab-bloco">
+            <p class="rotulo">Data e refeição</p>
+            <span class="rotulo-badge" id="painelData"></span>
+          </div>
           <div class="refeicoes">
-            <button type="button" class="ref pref" data-ref="almoco" aria-pressed="true"><b>Almoço</b><small
-                id="prefAlmoco"></small></button>
-            <button type="button" class="ref pref" data-ref="janta" aria-pressed="false"><b>Janta</b><small
-                id="prefJanta"></small></button>
+            <button type="button" class="ref pref" data-ref="almoco" aria-pressed="true">
+              <div class="ref-topo">
+                <b>Almoço</b>
+                <span class="ref-icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                  </svg>
+                </span>
+              </div>
+              <small id="prefAlmoco"></small>
+            </button>
+            <button type="button" class="ref pref" data-ref="janta" aria-pressed="false">
+              <div class="ref-topo">
+                <b>Janta</b>
+                <span class="ref-icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                  </svg>
+                </span>
+              </div>
+              <small id="prefJanta"></small>
+            </button>
           </div>
         </div>
 
         <div class="placar">
-          <p class="rotulo">Pedir ao rancho</p>
+          <p class="rotulo">Total para solicitar ao Rancho</p>
           <div class="placar-num"><span id="totalNum">0</span><small id="totalLabel">marmitas</small></div>
           <div class="risco" id="risco"></div>
         </div>
 
-        <button type="button" class="btn" id="btnWhats">Enviar lista pelo WhatsApp</button>
+        <button type="button" class="btn btn-whats" id="btnWhats">
+          <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          Enviar lista pelo WhatsApp
+        </button>
         <div class="linha-btn">
-          <button type="button" class="btn btn-2" id="btnCopiar">Copiar lista</button>
-          <button type="button" class="btn btn-2" id="btnImprimir">Imprimir</button>
+          <button type="button" class="btn btn-2" id="btnCopiar">
+            <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copiar lista
+          </button>
+          <button type="button" class="btn btn-destaque-impr" id="btnImprimir">
+            <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Imprimir lista
+          </button>
         </div>
 
-        <div class="bloco" style="margin-top:12px">
-          <p class="rotulo">Por setor</p>
+        <div class="bloco" style="margin-top:14px">
+          <p class="rotulo">Distribuição por setor</p>
           <div id="porSetor"></div>
         </div>
 
         <div class="bloco">
-          <p class="rotulo">Entrega <span id="progresso"
-              style="float:right;letter-spacing:0;text-transform:none;font-size:12px"></span></p>
+          <div class="cab-bloco">
+            <p class="rotulo">Checklist de entrega</p>
+            <span class="rotulo-badge" id="progresso">0/0</span>
+          </div>
+          <div class="barra-entrega" id="barraEntregaWrap"><div class="barra-entrega-fill" id="barraEntregaFill"></div></div>
           <div id="listaEntrega"></div>
         </div>
       </section>
@@ -1289,7 +2524,7 @@
       <!-- ---------- HISTÓRICO ---------- -->
       <section id="telaHistorico" class="oculto">
         <div class="bloco">
-          <p class="rotulo">Período</p>
+          <p class="rotulo">Consultar período</p>
           <form id="formHistorico">
             <div class="dupla campo">
               <div>
@@ -1301,22 +2536,36 @@
                 <input type="date" id="hFim" required>
               </div>
             </div>
-            <button type="submit" class="btn" id="btnBuscarHistorico">Buscar</button>
+            <button type="submit" class="btn" id="btnBuscarHistorico">Gerar relatório</button>
           </form>
         </div>
 
         <div id="resultadoHistorico" class="oculto">
           <div class="placar">
-            <p class="rotulo">Total no período</p>
+            <p class="rotulo">Consolidado no período</p>
             <div class="placar-num"><span id="hTotalNum">0</span><small id="hTotalLabel">marmitas</small></div>
           </div>
 
           <div class="linha-btn" style="margin-top:0">
-            <button type="button" class="btn btn-2" id="btnExportarCsv">Exportar CSV</button>
-            <button type="button" class="btn btn-2" id="btnImprimirHistorico">Imprimir</button>
+            <button type="button" class="btn btn-2" id="btnExportarCsv">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Exportar CSV
+            </button>
+            <button type="button" class="btn btn-destaque-impr" id="btnImprimirHistorico">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Imprimir Relatório
+            </button>
           </div>
 
-          <div class="bloco" style="margin-top:12px">
+          <div class="bloco" style="margin-top:14px">
             <p class="rotulo">Por refeição</p>
             <div id="hPorRefeicao"></div>
           </div>
@@ -1332,34 +2581,33 @@
           </div>
         </div>
 
-        <p class="vazio oculto" id="hVazio">Nenhum pedido nesse período.</p>
+        <p class="vazio oculto" id="hVazio">Nenhum pedido encontrado nesse período.</p>
       </section>
 
       <!-- ---------- ADMINISTRAÇÃO ---------- -->
       <section id="telaAdmin" class="oculto">
-
         <div class="bloco">
-          <p class="rotulo" id="tituloFormEquipe">Cadastrar motorista ou administrador</p>
+          <p class="rotulo" id="tituloFormEquipe">Cadastrar motorista, permanência ou admin</p>
           <form id="formEquipe">
             <input type="hidden" id="eEditando">
             <div class="campo">
-              <label for="eUsuario">Usuário</label>
-              <input type="text" id="eUsuario" autocapitalize="none" spellcheck="false" placeholder="ex.: joao"
+              <label for="eUsuario">Usuário de acesso</label>
+              <input type="text" id="eUsuario" autocapitalize="none" spellcheck="false" placeholder="ex.: permanencia"
                 required>
             </div>
             <div class="campo">
-              <label for="eNome">Nome</label>
-              <input type="text" id="eNome" placeholder="ex.: João, motorista" required>
+              <label for="eNome">Nome / Função</label>
+              <input type="text" id="eNome" placeholder="ex.: Permanência Operador" required>
             </div>
             <div class="campo">
               <label for="eSenha">Senha <span id="eSenhaDica"></span></label>
               <input type="password" id="eSenha" autocomplete="new-password" placeholder="mínimo 6 caracteres">
             </div>
             <div class="campo">
-              <label style="font-size:15px;color:var(--tinta)"><input type="checkbox" id="eAdmin"
-                  style="width:auto;margin-right:8px;vertical-align:-2px">Também é administrador</label>
+              <label style="font-size:14.5px;color:var(--tinta);cursor:pointer"><input type="checkbox" id="eAdmin"
+                  style="width:auto;margin-right:8px;vertical-align:-1px">Conceder perfil de Administrador</label>
             </div>
-            <button type="submit" class="btn" id="btnSalvarEquipe">Cadastrar</button>
+            <button type="submit" class="btn" id="btnSalvarEquipe">Cadastrar membro</button>
             <div class="linha-btn oculto" id="botoesEdicaoEquipe">
               <button type="button" class="btn btn-2" id="btnCancelarEquipe">Cancelar</button>
               <button type="button" class="btn btn-perigo" id="btnRemoverEquipe">Remover</button>
@@ -1368,16 +2616,86 @@
         </div>
 
         <div class="bloco">
-          <p class="rotulo">Motoristas e administradores</p>
+          <p class="rotulo">Equipe cadastrada</p>
           <div id="listaEquipe"></div>
         </div>
-
-
-
       </section>
 
     </main>
   </div>
+
+  <!-- ================= MODAL DE ATALHO NO SMARTPHONE ================= -->
+  <div id="modalAtalho" class="modal-fundo oculto" role="dialog" aria-modal="true" aria-labelledby="tituloModalAtalho">
+    <div class="modal-caixa">
+      <div class="modal-cab">
+        <div class="modal-cab-esq">
+          <img src="icone-192.png" alt="Ícone do App">
+          <div>
+            <h2 id="tituloModalAtalho">Atalho no Smartphone</h2>
+            <p>Acesso rápido direto da tela inicial</p>
+          </div>
+        </div>
+        <button type="button" class="btn-fechar-card" id="fecharModalAtalho" aria-label="Fechar">×</button>
+      </div>
+
+      <div id="areaInstalarNativo" class="oculto" style="margin-bottom:16px">
+        <button type="button" class="btn" id="btnInstalarAgora">
+          <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Instalar aplicativo agora
+        </button>
+      </div>
+
+      <div class="abas-so" role="tablist">
+        <button type="button" data-so="android" aria-selected="true">Android (Chrome)</button>
+        <button type="button" data-so="ios" aria-selected="false">iPhone (Safari)</button>
+      </div>
+
+      <div id="guiaAndroid" class="passos-atalho">
+        <div class="passo-item">
+          <span class="passo-num">1</span>
+          <div>Toque no menu <b>⋮</b> (três pontinhos) no canto superior direito do navegador Chrome.</div>
+        </div>
+        <div class="passo-item">
+          <span class="passo-num">2</span>
+          <div>Selecione <b>"Instalar aplicativo"</b> ou <b>"Adicionar à tela inicial"</b>.</div>
+        </div>
+        <div class="passo-item">
+          <span class="passo-num">3</span>
+          <div>Confirme em <b>Instalar</b>. O ícone do <b>DTCEA-SM</b> ficará salvo junto aos seus aplicativos!</div>
+        </div>
+      </div>
+
+      <div id="guiaIos" class="passos-atalho oculto">
+        <div class="passo-item">
+          <span class="passo-num">1</span>
+          <div>Abra este link no <b>Safari</b> e toque no botão <b>Compartilhar</b> (quadrado com seta para cima <b>□↑</b> na barra inferior).</div>
+        </div>
+        <div class="passo-item">
+          <span class="passo-num">2</span>
+          <div>Role as opções para cima e toque em <b>"Adicionar à Tela de Início"</b>.</div>
+        </div>
+        <div class="passo-item">
+          <span class="passo-num">3</span>
+          <div>Toque em <b>Adicionar</b> no canto superior direito para gerar o atalho em tela cheia.</div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-2" id="copiarLinkApp">
+        <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+        Copiar link do aplicativo
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= CONTAINER DEDICADO DE IMPRESSÃO A4 ================= -->
+  <section id="folhaImpressao" aria-hidden="true"></section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1387,21 +2705,18 @@
        1) CONFIGURAÇÃO — o que se ajusta no dia a dia
        ===================================================================== */
     const CONFIG = {
-      unidade: "Pedidos de",   // texto pequeno acima de "Marmita" no cabeçalho
+      unidade: "DTCEA-SM",   // texto em destaque acima de "Marmitas" no cabeçalho
       fusoHorario: "America/Sao_Paulo",
       prazos: { almoco: "09:45", janta: "15:30" },
       whatsappContato: "5551999999999",  // número do responsável pelos pedidos: 55 + DDD + nº, só dígitos
       setores: ["APP", "EMA", "SMSA", "SMSO", "SMST", "TWR/EMS"],  // fixos — edite aqui se precisar alterar
     };
 
-    /* Firebase: em branco = modo de teste (tudo fica só neste aparelho).
-       Preenchido = todos veem a mesma lista, ao vivo. Veja o LEIA-ME.md. */
-    // As credenciais do Firebase ficam em config.js (não versionado).
-    // Se config.js não existir, o app roda em modo local de teste.
     const firebaseConfig = (typeof __FIREBASE_CONFIG__ !== "undefined") ? __FIREBASE_CONFIG__ : {};
 
     const REFEICOES = { almoco: "Almoço", janta: "Janta" };
-    const ARTIGO = { almoco: "o", janta: "a" };   // "o almoço", "a janta"
+    const ARTIGO = { almoco: "o", janta: "a" };
+    const REFEICOES_KEYS = Object.keys(REFEICOES);
 
     /* =====================================================================
        2) Utilidades
@@ -1423,6 +2738,11 @@
       const t = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" }).format(d);
       return t.charAt(0).toUpperCase() + t.slice(1);
     }
+    function dataCompletaBR(iso) {
+      const d = new Date(iso + "T12:00:00");
+      const t = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" }).format(d);
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    }
     function dataCurtaBR(iso) {
       const d = new Date(iso + "T12:00:00");
       return new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit" }).format(d);
@@ -1437,12 +2757,11 @@
       const [h, m] = hm.split(":").map(Number), [ah, am] = agoraHM().split(":").map(Number);
       return h * 60 + m - (ah * 60 + am);
     }
-    // compara nomes ignorando maiúsculas, acentos e espaços extras
     const chaveNome = (s = "") => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().replace(/\s+/g, " ").toLowerCase();
     function escapar(s = "") {
       return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     }
-    // o total "corre" até o novo valor quando chega pedido ou troca a refeição
+
     const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)");
     function animarNumero(el, alvo) {
       const de = Number(el.textContent) || 0;
@@ -1456,11 +2775,13 @@
       };
       el._raf = requestAnimationFrame(passo);
     }
+
     function aviso(msg) {
       const t = $("#toast");
       t.textContent = msg; t.classList.add("ver");
       clearTimeout(aviso._t); aviso._t = setTimeout(() => t.classList.remove("ver"), 2800);
     }
+
     function idDispositivo() {
       let id = guardado.get("qtn_dispositivo");
       if (!id) { id = "d" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); guardado.set("qtn_dispositivo", id); }
@@ -1468,7 +2789,60 @@
     }
     const idPedido = (ref, dispositivo) => `${hojeISO()}_${ref}_${dispositivo}`;
 
-    /* --------- senha: PBKDF2. A senha em si nunca é guardada --------- */
+    /* --------- Atalho PWA no Smartphone --------- */
+    let eventoInstalacaoPWA = null;
+    const jaInstalado = () =>
+      window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const ehIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+    function atualizarVisibilidadeAtalho() {
+      const instalado = jaInstalado();
+      $$("[data-abrir-atalho]").forEach((b) => {
+        if (b.classList.contains("btn-atalho-topo")) b.classList.toggle("oculto", instalado);
+      });
+      const dispensado = guardado.get("qtn_banner_atalho_fechado") === "1";
+      $("#bannerAtalho").classList.toggle("oculto", instalado || dispensado);
+      $("#areaInstalarNativo").classList.toggle("oculto", !eventoInstalacaoPWA);
+    }
+
+    function selecionarAbaSO(so) {
+      $$(".abas-so button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.so === so)));
+      $("#guiaAndroid").classList.toggle("oculto", so !== "android");
+      $("#guiaIos").classList.toggle("oculto", so !== "ios");
+    }
+
+    async function acionarBotaoAtalho() {
+      if (eventoInstalacaoPWA) {
+        try {
+          eventoInstalacaoPWA.prompt();
+          const escolha = await eventoInstalacaoPWA.userChoice;
+          if (escolha?.outcome === "accepted") {
+            eventoInstalacaoPWA = null;
+            aviso("Atalho criado com sucesso!");
+            $("#modalAtalho").classList.add("oculto");
+            atualizarVisibilidadeAtalho();
+            return;
+          }
+        } catch { }
+      }
+      selecionarAbaSO(ehIOS() ? "ios" : "android");
+      atualizarVisibilidadeAtalho();
+      $("#modalAtalho").classList.remove("oculto");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      eventoInstalacaoPWA = e;
+      atualizarVisibilidadeAtalho();
+    });
+    window.addEventListener("appinstalled", () => {
+      eventoInstalacaoPWA = null;
+      $("#modalAtalho").classList.add("oculto");
+      atualizarVisibilidadeAtalho();
+      aviso("Aplicativo adicionado à tela inicial!");
+    });
+
+    /* --------- senha: PBKDF2 --------- */
     const ITER = 210000;
     const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
     const deB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -1487,7 +2861,7 @@
     }
 
     /* =====================================================================
-       3) Onde os dados ficam
+       3) Onde os dados ficam (Firebase ou Local)
        ===================================================================== */
     let banco = null, modoLocal = true;
 
@@ -1508,7 +2882,6 @@
         async pronto() {
           await new Promise((r) => { const off = A.onAuthStateChanged(auth, () => { off(); r(); }); });
           if (!auth.currentUser) await A.signInAnonymously(auth);
-          // primeira vez que o app roda neste projeto: cria o admin inicial
           const existentes = await F.getDocs(equipe);
           if (existentes.empty) {
             const s = await criarSenha("Tuleco4.0");
@@ -1573,7 +2946,6 @@
     /* =====================================================================
        4) Pedido do dia (sem login)
        ===================================================================== */
-    // limite: 1 marmita por pessoa no almoço e 1 na janta
     let pedidoAtual = {}, pedidosDoDia = [], setores = [];
     let desinscrever = [];
     const off = (fn) => desinscrever.push(fn);
@@ -1583,7 +2955,6 @@
       $("#nome").value = guardado.get("qtn_nome", "");
       setores = CONFIG.setores;
       const salvoSetor = guardado.get("qtn_setor", "");
-      // grade de botões de setor (tela pública)
       $("#setoresGrid").innerHTML = setores.map((s) =>
         `<button type="button" class="setor-btn" data-setor="${escapar(s)}" aria-pressed="${s === salvoSetor}">${escapar(s)}</button>`).join("");
       $("#setoresGrid").addEventListener("click", (e) => {
@@ -1602,7 +2973,6 @@
       }));
       setInterval(atualizarRefeicoesPublico, 20000);
     }
-    const REFEICOES_KEYS = Object.keys(REFEICOES);
 
     function atualizarRefeicoesPublico() {
       $$("#formPedido .btn-ref").forEach((b) => {
@@ -1616,12 +2986,11 @@
       atualizarDica();
     }
 
-    // um toque no botão da refeição já faz o pedido; a dica diz o que falta antes disso
     function oQueFalta() {
-      return REFEICOES_KEYS.every(fechado) ? "Pedidos de hoje encerrados. Amanhã abre de novo."
-        : !$("#nome").value.trim() ? "Digite seu nome para pedir"
-          : !$("#setoresGrid .setor-btn[aria-pressed=true]") ? "Escolha o setor para pedir"
-            : "1 marmita por pessoa em cada refeição";
+      return REFEICOES_KEYS.every(fechado) ? "Pedidos de hoje encerrados. Amanhã abre novamente."
+        : !$("#nome").value.trim() ? "Digite seu nome de guerra para liberar o pedido"
+          : !$("#setoresGrid .setor-btn[aria-pressed=true]") ? "Selecione seu setor acima para pedir"
+            : "Toque na refeição desejada · 1 marmita por refeição";
     }
     function atualizarDica() { $("#dicaPedido").textContent = oQueFalta(); }
 
@@ -1637,18 +3006,21 @@
         const p = pedidoAtual[r]; const bloq = fechado(r);
         return `
       <div class="ficha">
-        <div class="ficha-topo"><span>${REFEICOES[r]} confirmad${ARTIGO[r]}</span><span>${escapar(p.hora)}</span></div>
+        <div class="ficha-topo">
+          <span>${REFEICOES[r]} confirmad${ARTIGO[r]}</span>
+          <span class="ficha-hora">${escapar(p.hora)}</span>
+        </div>
         <div class="ficha-corpo">
           <div class="ficha-selo" aria-hidden="true">✓</div>
           <div>
             <h2>${escapar(p.nome)}</h2>
-            <p>${escapar(p.setor)} · 1 marmita</p>
+            <p>Setor ${escapar(p.setor)} · 1 marmita reservada</p>
           </div>
         </div>
         <div class="picote"></div>
         <div class="ficha-pe">
           ${bloq
-            ? `<p style="margin:0;font-size:14px;color:var(--tinta-fraca)">Prazo encerrado. O motorista já está com a lista.</p>`
+            ? `<p style="margin:0;font-size:13.5px;font-weight:600;color:var(--tinta-fraca)">Prazo encerrado. A lista já está com a equipe.</p>`
             : `<button type="button" class="btn btn-perigo" data-cancelar="${r}">Cancelar ${REFEICOES[r].toLowerCase()}</button>`}
         </div>
       </div>`;
@@ -1656,7 +3028,7 @@
 
       const outraRef = REFEICOES_KEYS.find((r) => !pedidoAtual[r] && !fechado(r));
       const html = linhas + (outraRef
-        ? `<button type="button" class="btn btn-2" id="pedirOutra">Pedir também ${ARTIGO[outraRef]} ${REFEICOES[outraRef].toLowerCase()}</button>`
+        ? `<button type="button" class="btn btn-2" id="pedirOutra">+ Pedir também ${ARTIGO[outraRef]} ${REFEICOES[outraRef].toLowerCase()}</button>`
         : "");
       if (html === desenharFicha.html) return;
       box.innerHTML = desenharFicha.html = html;
@@ -1669,7 +3041,6 @@
         catch (err) { console.error(err); aviso("Não deu para cancelar. Tente de novo."); desenharFicha.html = null; desenharFicha(); }
       });
       const po = $("#pedirOutra");
-      // nome e setor já estão preenchidos: pede direto, com um toque
       if (po) po.onclick = () => { po.disabled = true; po.textContent = "Enviando…"; pedir(outraRef, po); };
     }
 
@@ -1681,7 +3052,7 @@
       if (!nome) { $("#nome").focus(); aviso("Digite seu nome"); return restaurar(); }
       if (!setor) { $("#setoresGrid").scrollIntoView({ behavior: "smooth", block: "center" }); aviso("Escolha o setor"); return restaurar(); }
       if (fechado(refSel)) { aviso(`Prazo d${ARTIGO[refSel]} ${REFEICOES[refSel].toLowerCase()} encerrado`); return restaurar(); }
-      // mesmo nome + setor já pediu esta refeição hoje (por outro aparelho)
+
       const repetido = pedidosDoDia.some((p) => !p.viaPermancia && p.refeicao === refSel && p.setor === setor
         && p.usuario_dispositivo !== idDispositivo() && chaveNome(p.nome) === chaveNome(nome));
       if (repetido) { aviso(`${nome} (${setor}) já tem ${ARTIGO[refSel]} ${REFEICOES[refSel].toLowerCase()} de hoje`); return restaurar(); }
@@ -1691,15 +3062,16 @@
         id: idPedido(refSel, idDispositivo()), data: hojeISO(), refeicao: refSel,
         nome, setor, quantidade: 1, hora: agoraHM(), entregue: false, usuario_dispositivo: idDispositivo(),
       };
-      const texto = b.firstChild.textContent;
-      b.classList.add("enviando"); b.disabled = true; b.firstChild.textContent = "Enviando…";
+      const labelSpan = b.querySelector(".ref-titulo span") || b.firstChild;
+      const textoOriginal = labelSpan.textContent;
+      b.classList.add("enviando"); b.disabled = true; labelSpan.textContent = "Enviando…";
       try {
         await banco.salvarPedido(p);
-        aviso(`${REFEICOES[refSel]} pedid${ARTIGO[refSel]}`); scrollTo({ top: 0, behavior: "smooth" });
-        b.classList.remove("enviando"); b.firstChild.textContent = texto; atualizarRefeicoesPublico();
+        aviso(`${REFEICOES[refSel]} confirmad${ARTIGO[refSel]}!`); scrollTo({ top: 0, behavior: "smooth" });
+        b.classList.remove("enviando"); labelSpan.textContent = textoOriginal; atualizarRefeicoesPublico();
       } catch (err) {
         console.error(err); aviso("Não deu para enviar. Tente de novo.");
-        b.classList.remove("enviando"); b.firstChild.textContent = texto; restaurar();
+        b.classList.remove("enviando"); labelSpan.textContent = textoOriginal; restaurar();
       }
     }
 
@@ -1713,16 +3085,16 @@
       const usuario = $("#usuario").value.trim().toLowerCase();
       const senha = $("#senha").value;
       if (!usuario || !senha) return;
-      const b = $("#btnEntrar"); b.disabled = true; b.textContent = "Entrando…";
+      const b = $("#btnEntrar"); b.disabled = true; b.textContent = "Verificando…";
       try {
         const u = await banco.lerEquipe(usuario);
-        if (!u || !(await conferirSenha(senha, u))) { aviso("Usuário ou senha não conferem"); return; }
+        if (!u || !(await conferirSenha(senha, u))) { aviso("Usuário ou senha incorretos"); return; }
         eu = { usuario: u.usuario, nome: u.nome, admin: !!u.admin };
         guardado.set("qtn_sessao_equipe", JSON.stringify(eu));
         $("#senha").value = "";
         abrirAreaEquipe();
       } catch (err) { console.error(err); aviso("Não foi possível entrar"); }
-      finally { b.disabled = false; b.textContent = "Entrar"; }
+      finally { b.disabled = false; b.textContent = "Entrar no painel"; }
     }
 
     function sair() {
@@ -1741,7 +3113,6 @@
       desinscreverEquipe.forEach((f) => { try { f(); } catch { } });
       desinscreverEquipe = []; observandoHoje = observandoEquipe = false;
     }
-    // uma única assinatura dos pedidos de hoje para Permanência e Painel
     function observarHoje() {
       if (observandoHoje) return;
       observandoHoje = true;
@@ -1752,49 +3123,323 @@
       }));
     }
 
+    const agrupar = (l, f) => l.reduce((m, p) => { const k = f(p); (m[k] ||= []).push(p); return m; }, {});
+    const somarMarmitas = (l) => l.reduce((s, p) => s + (Number(p.quantidade) || 1), 0);
 
     /* =====================================================================
-       6b) Permanência — monta lista ligando para os setores
+       6a) Geração de Texto (WhatsApp / Copiar) e Folha Oficial de Impressão
+       ===================================================================== */
+    function textoResumoPorRef(ref) {
+      const lista = pedidosHoje.filter((p) => p.refeicao === ref);
+      const porSetor = agrupar(lista, (p) => p.setor || "Sem setor");
+      const totalMsg = somarMarmitas(lista);
+      const linhas = [
+        `*DTCEA-SM · Marmitas — ${REFEICOES[ref]} (${dataLonga(hojeISO())})*`,
+        `*TOTAL: ${totalMsg} marmita${totalMsg === 1 ? "" : "s"} (${lista.length} registro${lista.length === 1 ? "" : "s"})*`,
+        "",
+      ];
+      Object.keys(porSetor).sort((a, b) => a.localeCompare(b, "pt-BR")).forEach((s) => {
+        const totalS = somarMarmitas(porSetor[s]);
+        linhas.push(`*${s} — ${totalS} marmita${totalS === 1 ? "" : "s"}*`);
+        porSetor[s].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
+          .forEach((p) => linhas.push(`  • ${p.nome}: ${p.quantidade || 1}`));
+      });
+      return linhas.join("\n");
+    }
+
+    function imprimirListaRefeicao(ref, origem = "Permanência Operador") {
+      const confirmados = pedidosHoje.filter((p) => p.refeicao === ref);
+      // Caso o operador tenha itens no rascunho ainda não enviados, avisa ou inclui se não houver confirmados
+      const temRascunho = origem.includes("Permanência") && pPermRef === ref && listaPermMontada.length > 0;
+
+      if (!confirmados.length && !temRascunho) {
+        aviso(`Nenhum pedido registrado para ${REFEICOES[ref].toLowerCase()} até o momento.`);
+        return;
+      }
+
+      // Monta lista efetiva para impressão (confirmados + eventual rascunho sinalizado)
+      const listaImp = [...confirmados];
+      if (temRascunho) {
+        listaPermMontada.forEach((item) => {
+          listaImp.push({
+            nome: `${eu?.nome || "Permanência"} (${item.setor}) [Rascunho não confirmado]`,
+            setor: item.setor,
+            quantidade: item.qtd,
+            hora: agoraHM(),
+            entregue: false,
+            viaPermancia: true,
+            rascunho: true,
+          });
+        });
+      }
+
+      const totalGeral = somarMarmitas(listaImp);
+      const porSetor = agrupar(listaImp, (p) => p.setor || "OUTROS");
+      const todosSetores = [...new Set([...CONFIG.setores, ...Object.keys(porSetor)])].sort((a, b) => a.localeCompare(b, "pt-BR"));
+      const setoresComPedido = Object.keys(porSetor).sort((a, b) => a.localeCompare(b, "pt-BR"));
+      const entreguesQtd = somarMarmitas(listaImp.filter((p) => p.entregue));
+
+      let seq = 0;
+      const linhasTabela = setoresComPedido.map((setor) => {
+        const itensSetor = [...porSetor[setor]].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+        const subtotalSetor = somarMarmitas(itensSetor);
+        const cabSetor = `
+          <tr class="imp-linha-setor">
+            <td colspan="6">SETOR: ${escapar(setor)} — SUBTOTAL: ${subtotalSetor} MARMITA${subtotalSetor === 1 ? "" : "S"} (${itensSetor.length} lançamento${itensSetor.length === 1 ? "" : "s"})</td>
+          </tr>`;
+        const linhasItens = itensSetor.map((p) => {
+          seq += 1;
+          const qtd = Number(p.quantidade) || 1;
+          const origemItem = p.rascunho ? "Rascunho" : p.viaPermancia ? "Permanência" : "Individual";
+          return `
+            <tr>
+              <td style="text-align:center;width:34px;font-weight:700">${seq}</td>
+              <td><b>${escapar(p.nome)}</b></td>
+              <td style="width:90px;text-align:center">${escapar(origemItem)}</td>
+              <td style="width:52px;text-align:center">${escapar(p.hora || "—")}</td>
+              <td style="width:52px;text-align:center;font-weight:800;font-size:10.5pt">${qtd}</td>
+              <td style="width:175px">
+                <span class="imp-check">${p.entregue ? "✓" : "&nbsp;"}</span>
+                <span class="imp-assinatura-linha">&nbsp;__________________</span>
+              </td>
+            </tr>`;
+        }).join("");
+        return cabSetor + linhasItens;
+      }).join("");
+
+      const folha = $("#folhaImpressao");
+      folha.innerHTML = `
+        <div class="imp-cabecalho">
+          <div class="imp-cab-esq">
+            <img src="logo.png" alt="Brasão DTCEA-SM">
+            <div>
+              <div class="imp-org">COMANDO DA AERONÁUTICA · DTCEA-SM</div>
+              <h1 class="imp-titulo">CONTROLE E DISTRIBUIÇÃO DE MARMITAS</h1>
+              <div class="imp-sub">${REFEICOES[ref].toUpperCase()} — ${escapar(dataCompletaBR(hojeISO()))}</div>
+            </div>
+          </div>
+          <div class="imp-total-box">
+            <span>Total Geral</span>
+            <strong>${totalGeral}</strong>
+            <small>marmita${totalGeral === 1 ? "" : "s"}</small>
+          </div>
+        </div>
+
+        ${temRascunho ? `<div class="imp-aviso-rascunho">ATENÇÃO: Esta impressão inclui itens em rascunho na aba Permanência que ainda não foram confirmados no banco.</div>` : ""}
+
+        <div class="imp-meta-bar">
+          <div><b>Operador / Emissor:</b> ${escapar(eu?.nome || "Equipe DTCEA-SM")} (${escapar(origem)})</div>
+          <div><b>Prazo de corte:</b> ${escapar(CONFIG.prazos[ref])}</div>
+          <div><b>Impresso às:</b> ${escapar(agoraHM())}</div>
+          <div><b>Status entrega:</b> ${entreguesQtd}/${totalGeral} entregue${entreguesQtd === 1 ? "" : "s"}</div>
+        </div>
+
+        <h2 class="imp-secao-titulo">1. Resumo Quantitativo por Setor (Para o Rancho / Cozinha)</h2>
+        <table class="imp-grade-setores">
+          <thead>
+            <tr>
+              ${todosSetores.map((s) => `<th>${escapar(s)}</th>`).join("")}
+              <th>TOTAL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              ${todosSetores.map((s) => {
+                const q = somarMarmitas(porSetor[s] || []);
+                return `<td class="${q === 0 ? "zero" : ""}">${q}</td>`;
+              }).join("")}
+              <td style="background:#EEF2FF;color:#0F1D3D;font-size:12pt">${totalGeral}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 class="imp-secao-titulo">2. Relação Nominal e Conferência de Recebimento</h2>
+        <table class="imp-tabela">
+          <thead>
+            <tr>
+              <th style="text-align:center">Nº</th>
+              <th>Militar / Lançamento por Setor</th>
+              <th style="text-align:center">Origem</th>
+              <th style="text-align:center">Hora</th>
+              <th style="text-align:center">Qtd</th>
+              <th>Recebido / Rubrica</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${linhasTabela}
+          </tbody>
+        </table>
+
+        <div class="imp-rodape-assinaturas">
+          <div class="imp-ass-campo">
+            <b>${escapar(eu?.nome || "Permanência Operador")}</b>
+            Permanência / Emissor
+          </div>
+          <div class="imp-ass-campo">
+            <b>Motorista de Dia</b>
+            Conferência e Transporte
+          </div>
+          <div class="imp-ass-campo">
+            <b>Rancho / Aprovisionamento</b>
+            Expedição (${totalGeral} un.)
+          </div>
+        </div>
+      `;
+
+      window.print();
+    }
+
+    function imprimirRelatorioHistorico() {
+      if (!ultimoHistorico.length) {
+        aviso("Busque um período com pedidos antes de imprimir.");
+        return;
+      }
+      const inicio = $("#hIni").value, fim = $("#hFim").value;
+      const totalHist = somarMarmitas(ultimoHistorico);
+      const porRefeicao = agrupar(ultimoHistorico, (p) => p.refeicao);
+      const porSetor = agrupar(ultimoHistorico, (p) => p.setor || "Sem setor");
+      const porDia = agrupar(ultimoHistorico, (p) => p.data);
+      const todosSetores = [...new Set([...CONFIG.setores, ...Object.keys(porSetor)])].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+      const linhasDias = Object.keys(porDia).sort().map((d) => {
+        const doDia = porDia[d];
+        const almQ = somarMarmitas(doDia.filter((p) => p.refeicao === "almoco"));
+        const janQ = somarMarmitas(doDia.filter((p) => p.refeicao === "janta"));
+        return `
+          <tr>
+            <td><b>${escapar(dataCompletaBR(d))}</b></td>
+            <td style="text-align:center">${almQ}</td>
+            <td style="text-align:center">${janQ}</td>
+            <td style="text-align:center;font-weight:800">${almQ + janQ}</td>
+          </tr>`;
+      }).join("");
+
+      $("#folhaImpressao").innerHTML = `
+        <div class="imp-cabecalho">
+          <div class="imp-cab-esq">
+            <img src="logo.png" alt="Brasão DTCEA-SM">
+            <div>
+              <div class="imp-org">COMANDO DA AERONÁUTICA · DTCEA-SM</div>
+              <h1 class="imp-titulo">RELATÓRIO CONSOLIDADO DE MARMITAS</h1>
+              <div class="imp-sub">Período: ${escapar(dataCurtaBR(inicio))} a ${escapar(dataCurtaBR(fim))}</div>
+            </div>
+          </div>
+          <div class="imp-total-box">
+            <span>Total Período</span>
+            <strong>${totalHist}</strong>
+            <small>marmita${totalHist === 1 ? "" : "s"}</small>
+          </div>
+        </div>
+
+        <div class="imp-meta-bar">
+          <div><b>Emitido por:</b> ${escapar(eu?.nome || "Administrador")}</div>
+          <div><b>Almoços:</b> ${somarMarmitas(porRefeicao.almoco || [])}</div>
+          <div><b>Jantas:</b> ${somarMarmitas(porRefeicao.janta || [])}</div>
+          <div><b>Data da emissão:</b> ${escapar(dataCurtaBR(hojeISO()))} às ${escapar(agoraHM())}</div>
+        </div>
+
+        <h2 class="imp-secao-titulo">1. Consolidado por Setor</h2>
+        <table class="imp-grade-setores">
+          <thead>
+            <tr>
+              ${todosSetores.map((s) => `<th>${escapar(s)}</th>`).join("")}
+              <th>TOTAL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              ${todosSetores.map((s) => {
+                const q = somarMarmitas(porSetor[s] || []);
+                return `<td class="${q === 0 ? "zero" : ""}">${q}</td>`;
+              }).join("")}
+              <td style="background:#EEF2FF;color:#0F1D3D;font-size:12pt">${totalHist}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 class="imp-secao-titulo">2. Evolução Diária</h2>
+        <table class="imp-tabela">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th style="text-align:center;width:100px">Almoço</th>
+              <th style="text-align:center;width:100px">Janta</th>
+              <th style="text-align:center;width:100px">Total do Dia</th>
+            </tr>
+          </thead>
+          <tbody>${linhasDias}</tbody>
+        </table>
+      `;
+      window.print();
+    }
+
+    /* =====================================================================
+       6b) Permanência Operador — monta lista e imprime direto
        ===================================================================== */
     let pPermRef = "almoco", listaPermMontada = [], permSetorSel = null, permQtd = 1;
 
     function abrirPermanencia() {
+      $("#permDataHoje").textContent = dataLonga(hojeISO());
       pPermRef = fechado("almoco") && !fechado("janta") ? "janta" : "almoco";
       observarHoje();
-      atualizarPPermRef();
 
-      // grade de setores
       const grid = $("#setoresPermGrid");
-      grid.innerHTML = CONFIG.setores.map((s) =>
-        `<button type="button" class="setor-btn" data-setor="${escapar(s)}">${escapar(s)}</button>`
-      ).join("");
       grid.onclick = (e) => {
         const b = e.target.closest(".setor-btn"); if (!b) return;
         $$("#setoresPermGrid .setor-btn").forEach((x) => x.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", "true");
         permSetorSel = b.dataset.setor;
-        $("#permSetorLabel").textContent = permSetorSel;
-        permQtd = 1; atualizarPermQtd();
+        $("#permSetorLabel").textContent = `Setor ${permSetorSel}`;
+        const existente = listaPermMontada.find((x) => x.setor === permSetorSel);
+        permQtd = existente ? existente.qtd : 1;
+        atualizarPermQtd();
         $("#permControles").style.display = "flex";
       };
       permSetorSel = null; $("#permControles").style.display = "none";
 
-      // a lista montada continua ao trocar de aba; só zera ao enviar, limpar ou sair
+      atualizarPPermRef();
       desenharListaPerm();
     }
 
     function atualizarPPermRef() {
       $$(".ppref").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ref === pPermRef)));
-      const almTotal = pedidosHoje.filter((p) => p.refeicao === "almoco").length;
-      const janTotal = pedidosHoje.filter((p) => p.refeicao === "janta").length;
-      $("#pprefAlmoco").textContent = almTotal ? `${almTotal} pedido${almTotal === 1 ? "" : "s"} já confirmado${almTotal === 1 ? "" : "s"}` : fechado("almoco") ? "encerrado" : `até ${CONFIG.prazos.almoco}`;
-      $("#pprefJanta").textContent = janTotal ? `${janTotal} pedido${janTotal === 1 ? "" : "s"} já confirmado${janTotal === 1 ? "" : "s"}` : fechado("janta") ? "encerrado" : `até ${CONFIG.prazos.janta}`;
+      const almLista = pedidosHoje.filter((p) => p.refeicao === "almoco");
+      const janLista = pedidosHoje.filter((p) => p.refeicao === "janta");
+      const almQtd = somarMarmitas(almLista);
+      const janQtd = somarMarmitas(janLista);
+
+      $("#pprefAlmoco").textContent = almQtd
+        ? `${almQtd} marmita${almQtd === 1 ? "" : "s"} confirmada${almQtd === 1 ? "" : "s"}`
+        : fechado("almoco") ? `pós-prazo (liberado p/ permanência)` : `público até ${CONFIG.prazos.almoco}`;
+      $("#pprefJanta").textContent = janQtd
+        ? `${janQtd} marmita${janQtd === 1 ? "" : "s"} confirmada${janQtd === 1 ? "" : "s"}`
+        : fechado("janta") ? `pós-prazo (liberado p/ permanência)` : `público até ${CONFIG.prazos.janta}`;
+
+      // Atualiza botões de setor com contagem atual confirmada
+      const listaRef = pedidosHoje.filter((p) => p.refeicao === pPermRef);
+      const porSetor = agrupar(listaRef, (p) => p.setor || "Sem setor");
+      const totalRef = somarMarmitas(listaRef);
+
+      $("#setoresPermGrid").innerHTML = CONFIG.setores.map((s) => {
+        const q = somarMarmitas(porSetor[s] || []);
+        const sel = permSetorSel === s;
+        return `<button type="button" class="setor-btn" data-setor="${escapar(s)}" aria-pressed="${sel}">
+          ${escapar(s)}
+          <span class="setor-qtd-badge">${q ? `${q} pedida${q === 1 ? "" : "s"}` : "0"}</span>
+        </button>`;
+      }).join("");
+
+      $("#permTotalConfirmado").textContent = `${totalRef} confirmada${totalRef === 1 ? "" : "s"} (${REFEICOES[pPermRef]})`;
+      $("#resumoPermSetores").innerHTML = CONFIG.setores.map((s) => {
+        const q = somarMarmitas(porSetor[s] || []);
+        return `<div class="rp-pill ${q > 0 ? "ativo" : ""}"><span>${escapar(s)}</span><b>${q}</b></div>`;
+      }).join("");
     }
 
     function atualizarPermQtd() {
       $("#permQtdNum").textContent = permQtd;
       $("#permMenos").disabled = permQtd <= 1;
-      $("#permMais").disabled = permQtd >= 20;
+      $("#permMais").disabled = permQtd >= 30;
     }
 
     function desenharListaPerm() {
@@ -1804,11 +3449,11 @@
       const total = listaPermMontada.reduce((s, x) => s + x.qtd, 0);
       $("#permTotal").textContent = `${total} marmita${total === 1 ? "" : "s"}`;
       $("#listaPerm").innerHTML = listaPermMontada.map((x, i) => `
-    <div class="lista-perm-item">
-      <span class="lp-setor">${escapar(x.setor)}</span>
-      <span class="lp-qtd">${x.qtd}</span>
-      <button type="button" class="lp-del" data-idx="${i}" aria-label="Remover ${escapar(x.setor)}">×</button>
-    </div>`).join("");
+        <div class="lista-perm-item">
+          <span class="lp-setor">${escapar(x.setor)}</span>
+          <span class="lp-qtd">${x.qtd}</span>
+          <button type="button" class="lp-del" data-idx="${i}" aria-label="Remover ${escapar(x.setor)}">×</button>
+        </div>`).join("");
       $$("#listaPerm .lp-del").forEach((b) => b.onclick = () => {
         listaPermMontada.splice(Number(b.dataset.idx), 1);
         desenharListaPerm();
@@ -1817,8 +3462,8 @@
 
     async function enviarListaPerm() {
       if (!listaPermMontada.length) return;
-      if (fechado(pPermRef)) { aviso(`Prazo d${ARTIGO[pPermRef]} ${REFEICOES[pPermRef].toLowerCase()} encerrado`); return; }
-      const b = $("#btnEnviarPerm"); b.disabled = true; b.textContent = "Enviando…";
+      // Permanência Operador possui permissão para lançar pedidos mesmo após o horário limite público
+      const b = $("#btnEnviarPerm"); b.disabled = true; b.textContent = "Confirmando…";
       try {
         for (const item of listaPermMontada) {
           const dispositivo = "perm_" + eu.usuario + "_" + item.setor.replace(/[^a-z0-9]/gi, "");
@@ -1833,18 +3478,21 @@
           };
           await banco.salvarPedido(p);
         }
-        aviso(`${listaPermMontada.length} setor${listaPermMontada.length === 1 ? "" : "es"} confirmado${listaPermMontada.length === 1 ? "" : "s"}`);
+        aviso(`${listaPermMontada.length} setor${listaPermMontada.length === 1 ? "" : "es"} confirmado${listaPermMontada.length === 1 ? "" : "s"}!`);
         listaPermMontada = [];
         desenharListaPerm();
         $("#permControles").style.display = "none";
-        $$("#setoresPermGrid .setor-btn").forEach((x) => x.setAttribute("aria-pressed", "false"));
         permSetorSel = null;
+        atualizarPPermRef();
       } catch (err) { console.error(err); aviso("Erro ao enviar. Tente de novo."); }
-      finally { b.disabled = false; b.textContent = "Confirmar todos os pedidos"; }
+      finally {
+        b.disabled = false;
+        b.innerHTML = `<svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Confirmar todos os pedidos`;
+      }
     }
 
     /* =====================================================================
-       6) Painel do motorista
+       6c) Painel do motorista
        ===================================================================== */
     let pRef = "almoco", pedidosHoje = [];
 
@@ -1856,19 +3504,17 @@
       desenharPainel();
     }
     const daRefeicao = () => pedidosHoje.filter((p) => p.refeicao === pRef);
-    const agrupar = (l, f) => l.reduce((m, p) => { const k = f(p); (m[k] ||= []).push(p); return m; }, {});
 
     function desenharPainel() {
       const lista = daRefeicao();
-      const soma = (l) => l.reduce((s, p) => s + (Number(p.quantidade) || 1), 0);
-      const total = soma(lista);
+      const total = somarMarmitas(lista);
 
-      const totalAlmoco = soma(pedidosHoje.filter((p) => p.refeicao === "almoco"));
-      const totalJanta = soma(pedidosHoje.filter((p) => p.refeicao === "janta"));
+      const totalAlmoco = somarMarmitas(pedidosHoje.filter((p) => p.refeicao === "almoco"));
+      const totalJanta = somarMarmitas(pedidosHoje.filter((p) => p.refeicao === "janta"));
       const pedsAlmoco = pedidosHoje.filter((p) => p.refeicao === "almoco").length;
       const pedsJanta = pedidosHoje.filter((p) => p.refeicao === "janta").length;
-      $("#prefAlmoco").textContent = `${totalAlmoco} marmita${totalAlmoco === 1 ? "" : "s"} (${pedsAlmoco} pedido${pedsAlmoco === 1 ? "" : "s"})`;
-      $("#prefJanta").textContent = `${totalJanta} marmita${totalJanta === 1 ? "" : "s"} (${pedsJanta} pedido${pedsJanta === 1 ? "" : "s"})`;
+      $("#prefAlmoco").textContent = `${totalAlmoco} marmita${totalAlmoco === 1 ? "" : "s"} (${pedsAlmoco} reg.)`;
+      $("#prefJanta").textContent = `${totalJanta} marmita${totalJanta === 1 ? "" : "s"} (${pedsJanta} reg.)`;
       animarNumero($("#totalNum"), total);
       $("#totalLabel").textContent = `${total === 1 ? "marmita" : "marmitas"} · ${REFEICOES[pRef].toLowerCase()} de hoje`;
 
@@ -1881,43 +3527,42 @@
       const chaves = Object.keys(porSetor).sort((a, b) => a.localeCompare(b, "pt-BR"));
       $("#porSetor").innerHTML = chaves.length
         ? chaves.map((s) => {
-          const qtdS = porSetor[s].reduce((a, p) => a + (Number(p.quantidade) || 1), 0);
+          const qtdS = somarMarmitas(porSetor[s]);
           const pedsS = porSetor[s].length;
-          return `<div class="tab"><span>${escapar(s)}</span><b>${qtdS} <small style="font-weight:500;font-size:13px">(${pedsS} pedido${pedsS === 1 ? "" : "s"})</small></b></div>`;
+          return `<div class="tab"><span>${escapar(s)}</span><b>${qtdS} <small style="font-weight:500;font-size:12px">(${pedsS} ped.)</small></b></div>`;
         }).join("")
-        : `<p class="vazio">Ninguém pediu ainda.</p>`;
+        : `<p class="vazio">Nenhum pedido registrado ainda.</p>`;
 
-      const entregues = soma(lista.filter((p) => p.entregue));
-      $("#progresso").textContent = total ? `${entregues} de ${total} marmitas entregues` : "";
+      const entregues = somarMarmitas(lista.filter((p) => p.entregue));
+      $("#progresso").textContent = total ? `${entregues} de ${total} entregues` : "0/0";
+      const pct = total ? Math.round((entregues / total) * 100) : 0;
+      $("#barraEntregaFill").style.width = `${pct}%`;
+      $("#barraEntregaWrap").classList.toggle("oculto", total === 0);
 
       $("#listaEntrega").innerHTML = lista.length
-        ? chaves.map((s) => `
-        <div class="grupo-setor">${escapar(s)} · ${porSetor[s].reduce((a, p) => a + (Number(p.quantidade) || 1), 0)} marmitas</div>
-        ${porSetor[s].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")).map((p) => `
-          <div class="item ${p.entregue ? "pronto" : ""}">
-            <button type="button" class="marcar" data-id="${escapar(p.id)}" aria-pressed="${!!p.entregue}" aria-label="Marcar como entregue">✓</button>
-            <div class="item-info">
-              <div class="item-nome">${escapar(p.nome)}</div>
-              <div class="item-sub">${p.quantidade > 1 ? p.quantidade + " marmitas · " : ""}pediu ${escapar(p.hora)}</div>
-            </div>
-          </div>`).join("")}`).join("")
+        ? chaves.map((s) => {
+          const qtdSetor = somarMarmitas(porSetor[s]);
+          return `
+            <div class="grupo-setor"><span>${escapar(s)}</span><span>${qtdSetor} marmita${qtdSetor === 1 ? "" : "s"}</span></div>
+            ${porSetor[s].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")).map((p) => {
+              const qtdP = Number(p.quantidade) || 1;
+              return `
+              <div class="item ${p.entregue ? "pronto" : ""}">
+                <button type="button" class="marcar" data-id="${escapar(p.id)}" aria-pressed="${!!p.entregue}" aria-label="Marcar como entregue">✓</button>
+                <div class="item-info">
+                  <div class="item-nome">
+                    <span>${escapar(p.nome)}</span>
+                    ${p.viaPermancia ? `<span class="badge-lote">Lote</span>` : ""}
+                  </div>
+                  <div class="item-sub">Registrado às ${escapar(p.hora)}</div>
+                </div>
+                ${qtdP > 1 ? `<span class="item-qtd-pill">${qtdP}×</span>` : ""}
+              </div>`;
+            }).join("")}`;
+        }).join("")
         : `<p class="vazio">Nenhum pedido para esta refeição.</p>`;
 
       $$("#listaEntrega .marcar").forEach((b) => b.onclick = () => banco.marcarEntregue(b.dataset.id, b.getAttribute("aria-pressed") !== "true"));
-    }
-
-    function textoResumo() {
-      const lista = daRefeicao();
-      const porSetor = agrupar(lista, (p) => p.setor || "Sem setor");
-      const totalMsg = lista.reduce((a, p) => a + (Number(p.quantidade) || 1), 0);
-      const linhas = [`*Marmitas — ${REFEICOES[pRef]} de ${dataLonga(hojeISO())}*`, `*TOTAL: ${totalMsg} marmita${totalMsg === 1 ? "" : "s"} (${lista.length} pedido${lista.length === 1 ? "" : "s"})*`, ""];
-      Object.keys(porSetor).sort((a, b) => a.localeCompare(b, "pt-BR")).forEach((s) => {
-        const totalS = porSetor[s].reduce((a, p) => a + (Number(p.quantidade) || 1), 0);
-        linhas.push(`*${s} — ${totalS} marmita${totalS === 1 ? "" : "s"}*`);
-        porSetor[s].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
-          .forEach((p) => linhas.push(`  ${p.nome}: ${p.quantidade || 1}`));
-      });
-      return linhas.join("\n");
     }
 
     /* =====================================================================
@@ -1935,14 +3580,14 @@
       e.preventDefault();
       const inicio = $("#hIni").value, fim = $("#hFim").value;
       if (!inicio || !fim) return;
-      if (inicio > fim) { aviso("A data \"De\" precisa vir antes da data \"Até\""); return; }
+      if (inicio > fim) { aviso("A data inicial precisa vir antes da data final"); return; }
 
-      const b = $("#btnBuscarHistorico"); b.disabled = true; b.textContent = "Buscando…";
+      const b = $("#btnBuscarHistorico"); b.disabled = true; b.textContent = "Consultando…";
       try {
         ultimoHistorico = await banco.lerPeriodo(inicio, fim);
         desenharHistorico(inicio, fim);
       } catch (err) { console.error(err); aviso("Não deu para buscar o histórico"); }
-      finally { b.disabled = false; b.textContent = "Buscar"; }
+      finally { b.disabled = false; b.textContent = "Gerar relatório"; }
     }
 
     function desenharHistorico(inicio, fim) {
@@ -1951,30 +3596,27 @@
       $("#hVazio").classList.toggle("oculto", lista.length > 0);
       if (!lista.length) return;
 
-      const somaHist = (l) => l.reduce((s, p) => s + (Number(p.quantidade) || 1), 0);
-      const totalHist = somaHist(lista);
+      const totalHist = somarMarmitas(lista);
       animarNumero($("#hTotalNum"), totalHist);
       $("#hTotalLabel").textContent = `marmita${totalHist === 1 ? "" : "s"} · ${dataCurtaBR(inicio)} a ${dataCurtaBR(fim)}`;
 
       const porRefeicao = agrupar(lista, (p) => p.refeicao);
       $("#hPorRefeicao").innerHTML = Object.keys(REFEICOES).map((r) => {
-        const qtdR = somaHist(porRefeicao[r] || []);
+        const qtdR = somarMarmitas(porRefeicao[r] || []);
         const pedsR = (porRefeicao[r] || []).length;
-        return `<div class="tab"><span>${REFEICOES[r]}</span><b>${qtdR} <small style="font-weight:500;font-size:13px">(${pedsR} pedido${pedsR === 1 ? "" : "s"})</small></b></div>`;
+        return `<div class="tab"><span>${REFEICOES[r]}</span><b>${qtdR} <small style="font-weight:500;font-size:12px">(${pedsR} reg.)</small></b></div>`;
       }).join("");
 
       const porSetor = agrupar(lista, (p) => p.setor || "Sem setor");
       $("#hPorSetor").innerHTML = Object.keys(porSetor).sort((a, b) => a.localeCompare(b, "pt-BR"))
-        .map((s) => `<div class="tab"><span>${escapar(s)}</span><b>${somaHist(porSetor[s])}</b></div>`).join("");
+        .map((s) => `<div class="tab"><span>${escapar(s)}</span><b>${somarMarmitas(porSetor[s])}</b></div>`).join("");
 
       const porDia = agrupar(lista, (p) => p.data);
       $("#hPorDia").innerHTML = Object.keys(porDia).sort().reverse().map((d) => {
         const doDia = porDia[d];
-        const almoco = doDia.filter((p) => p.refeicao === "almoco").length;
-        const janta = doDia.filter((p) => p.refeicao === "janta").length;
-        const almocoQ = doDia.filter(p => p.refeicao === "almoco").reduce((a, p) => a + (Number(p.quantidade) || 1), 0);
-        const jantaQ = doDia.filter(p => p.refeicao === "janta").reduce((a, p) => a + (Number(p.quantidade) || 1), 0);
-        return `<div class="tab"><span>${dataLonga(d)}</span><b>${almocoQ} almoço · ${jantaQ} janta</b></div>`;
+        const almocoQ = somarMarmitas(doDia.filter((p) => p.refeicao === "almoco"));
+        const jantaQ = somarMarmitas(doDia.filter((p) => p.refeicao === "janta"));
+        return `<div class="tab"><span>${dataLonga(d)}</span><b>${almocoQ} alm. · ${jantaQ} jan.</b></div>`;
       }).join("");
     }
 
@@ -1993,7 +3635,7 @@
     }
 
     /* =====================================================================
-       8) Administração — equipe e setores
+       8) Administração — equipe
        ===================================================================== */
     let equipe = [];
 
@@ -2009,12 +3651,12 @@
         ? l.map((u) => `
         <div class="item">
           <div class="item-info">
-            <div class="item-nome">${escapar(u.nome || u.usuario)}${u.admin ? '<span class="cracha">Admin</span>' : ""}</div>
-            <div class="item-sub">${escapar(u.usuario)}</div>
+            <div class="item-nome"><span>${escapar(u.nome || u.usuario)}</span>${u.admin ? '<span class="cracha">Admin</span>' : ""}</div>
+            <div class="item-sub">@${escapar(u.usuario)}</div>
           </div>
           <button type="button" class="btn btn-2 btn-mini" data-editar="${escapar(u.usuario)}">Editar</button>
         </div>`).join("")
-        : `<p class="vazio">Ninguém cadastrado ainda.</p>`;
+        : `<p class="vazio">Nenhum membro cadastrado ainda.</p>`;
       $$("#listaEquipe [data-editar]").forEach((b) => b.onclick = () => editarEquipe(b.dataset.editar));
     }
 
@@ -2024,8 +3666,8 @@
       $("#eUsuario").value = u.usuario; $("#eUsuario").disabled = true;
       $("#eNome").value = u.nome || ""; $("#eAdmin").checked = !!u.admin;
       $("#eSenha").value = "";
-      $("#eSenhaDica").textContent = "— em branco mantém a atual";
-      $("#tituloFormEquipe").textContent = "Editando " + u.usuario;
+      $("#eSenhaDica").textContent = "(em branco mantém a atual)";
+      $("#tituloFormEquipe").textContent = "Editando @" + u.usuario;
       $("#btnSalvarEquipe").textContent = "Salvar alterações";
       $("#botoesEdicaoEquipe").classList.remove("oculto");
       $("#eNome").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2035,8 +3677,8 @@
       $("#formEquipe").reset();
       $("#eEditando").value = ""; $("#eUsuario").disabled = false;
       $("#eSenhaDica").textContent = "";
-      $("#tituloFormEquipe").textContent = "Cadastrar motorista ou administrador";
-      $("#btnSalvarEquipe").textContent = "Cadastrar";
+      $("#tituloFormEquipe").textContent = "Cadastrar motorista, permanência ou admin";
+      $("#btnSalvarEquipe").textContent = "Cadastrar membro";
       $("#botoesEdicaoEquipe").classList.add("oculto");
     }
 
@@ -2050,7 +3692,7 @@
 
       if (!usuario || !nome) { aviso("Usuário e nome são obrigatórios"); return; }
       if (!editando && equipe.some((u) => u.usuario === usuario)) { aviso("Esse usuário já existe"); return; }
-      if ((!editando || senha) && senha.length < 6) { aviso("A senha precisa de 6 caracteres ou mais"); return; }
+      if ((!editando || senha) && senha.length < 6) { aviso("A senha precisa ter 6 ou mais caracteres"); return; }
 
       const dados = { usuario, nome, admin };
       if (senha) Object.assign(dados, await criarSenha(senha));
@@ -2058,7 +3700,7 @@
       const b = $("#btnSalvarEquipe"); b.disabled = true;
       try {
         await banco.salvarEquipe(dados);
-        aviso(editando ? "Alterações salvas" : `${nome} cadastrado`);
+        aviso(editando ? "Alterações salvas" : `${nome} cadastrado!`);
         limparFormEquipe();
       } catch (err) { console.error(err); aviso("Não deu para salvar"); }
       finally { b.disabled = false; }
@@ -2066,16 +3708,14 @@
 
     async function removerEquipe() {
       const id = $("#eEditando").value; if (!id) return;
-      if (id === eu.usuario) { aviso("Você não pode remover a si mesmo"); return; }
-      if (!confirm(`Remover ${id}?`)) return;
-      try { await banco.apagarEquipe(id); limparFormEquipe(); aviso("Removido"); }
+      if (id === eu.usuario) { aviso("Você não pode remover sua própria conta"); return; }
+      if (!confirm(`Remover o acesso de ${id}?`)) return;
+      try { await banco.apagarEquipe(id); limparFormEquipe(); aviso("Usuário removido"); }
       catch { aviso("Não deu para remover"); }
     }
 
-
-
     /* =====================================================================
-       9) Navegação
+       9) Navegação e Eventos
        ===================================================================== */
     function irParaLogin() {
       $("#telaPedido").classList.add("oculto");
@@ -2107,9 +3747,25 @@
       $("#nomeUnidade").textContent = CONFIG.unidade;
       $("#nomeUnidade2").textContent = CONFIG.unidade;
       $$("#formPedido .btn-ref").forEach((b) => b.onclick = () => pedir(b.dataset.ref, b));
-      // "Enter" no teclado só fecha o teclado; o pedido é sempre pelo botão da refeição
       $("#formPedido").addEventListener("submit", (e) => { e.preventDefault(); $("#nome").blur(); });
       $("#irEquipe").onclick = irParaLogin;
+
+      // Eventos de Atalho no Smartphone
+      $$("[data-abrir-atalho]").forEach((b) => b.onclick = acionarBotaoAtalho);
+      $("#btnInstalarAgora").onclick = acionarBotaoAtalho;
+      $("#fecharModalAtalho").onclick = () => $("#modalAtalho").classList.add("oculto");
+      $("#modalAtalho").addEventListener("click", (e) => {
+        if (e.target.id === "modalAtalho") $("#modalAtalho").classList.add("oculto");
+      });
+      $("#fecharBannerAtalho").onclick = () => {
+        guardado.set("qtn_banner_atalho_fechado", "1");
+        atualizarVisibilidadeAtalho();
+      };
+      $$(".abas-so button").forEach((b) => b.onclick = () => selecionarAbaSO(b.dataset.so));
+      $("#copiarLinkApp").onclick = async () => {
+        try { await navigator.clipboard.writeText(location.href); aviso("Link copiado! Abra no navegador do celular."); }
+        catch { prompt("Copie o endereço do aplicativo:", location.href); }
+      };
 
       $("#formLogin").addEventListener("submit", entrar);
       $("#voltarPedido").onclick = () => { $("#telaLogin").classList.add("oculto"); $("#telaPedido").classList.remove("oculto"); };
@@ -2117,43 +3773,69 @@
 
       $$("nav.abas button").forEach((b) => b.onclick = () => irParaAba(b.dataset.tela));
 
-      $("#painelData"); // noop, mantém referência viva
-      $$(".pref").forEach((b) => b.onclick = () => { pRef = b.dataset.ref; $$(".pref").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.ref === pRef))); desenharPainel(); });
-      $("#btnWhats").onclick = () => open(`https://wa.me/${CONFIG.whatsappContato.replace(/\D/g, "")}?text=${encodeURIComponent(textoResumo())}`, "_blank");
-      $("#btnCopiar").onclick = async () => { try { await navigator.clipboard.writeText(textoResumo()); aviso("Lista copiada"); } catch { prompt("Copie a lista:", textoResumo()); } };
-      $("#btnImprimir").onclick = () => print();
+      // Painel do Motorista
+      $$(".pref").forEach((b) => b.onclick = () => {
+        pRef = b.dataset.ref;
+        $$(".pref").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.ref === pRef)));
+        desenharPainel();
+      });
+      $("#btnWhats").onclick = () => open(`https://wa.me/${CONFIG.whatsappContato.replace(/\D/g, "")}?text=${encodeURIComponent(textoResumoPorRef(pRef))}`, "_blank");
+      $("#btnCopiar").onclick = async () => {
+        const txt = textoResumoPorRef(pRef);
+        try { await navigator.clipboard.writeText(txt); aviso("Lista copiada para a área de transferência"); }
+        catch { prompt("Copie a lista:", txt); }
+      };
+      $("#btnImprimir").onclick = () => imprimirListaRefeicao(pRef, "Painel / Motorista");
 
+      // Administração
       $("#formEquipe").addEventListener("submit", salvarEquipe);
       $("#btnCancelarEquipe").onclick = limparFormEquipe;
       $("#btnRemoverEquipe").onclick = removerEquipe;
 
-      // permanência
+      // Permanência Operador
       $$(".ppref").forEach((b) => b.onclick = () => { pPermRef = b.dataset.ref; atualizarPPermRef(); });
       $("#permMenos").onclick = () => { permQtd = Math.max(1, permQtd - 1); atualizarPermQtd(); };
-      $("#permMais").onclick = () => { permQtd = Math.min(20, permQtd + 1); atualizarPermQtd(); };
+      $("#permMais").onclick = () => { permQtd = Math.min(30, permQtd + 1); atualizarPermQtd(); };
       $("#permAdicionar").onclick = () => {
         if (!permSetorSel) return;
         const idx = listaPermMontada.findIndex((x) => x.setor === permSetorSel);
         if (idx >= 0) listaPermMontada[idx].qtd = permQtd;
         else listaPermMontada.push({ setor: permSetorSel, qtd: permQtd });
         desenharListaPerm();
-        // limpar seleção do setor
         $$("#setoresPermGrid .setor-btn").forEach((x) => x.setAttribute("aria-pressed", "false"));
         permSetorSel = null; $("#permControles").style.display = "none";
       };
       $("#btnEnviarPerm").onclick = enviarListaPerm;
-      $("#btnLimparPerm").onclick = () => { if (!confirm("Limpar a lista montada?")) return; listaPermMontada = []; desenharListaPerm(); };
-      // histórico
+      $("#btnLimparPerm").onclick = () => { if (!confirm("Limpar o rascunho em montagem?")) return; listaPermMontada = []; desenharListaPerm(); };
+
+      // Ações de Relatório e Impressão direto na Permanência Operador (Colapsável)
+      $("#btnToggleRelatorioPerm").onclick = () => {
+        const gatilho = $("#btnToggleRelatorioPerm");
+        const corpo = $("#corpoRelatorioPerm");
+        const abrir = gatilho.getAttribute("aria-expanded") !== "true";
+        gatilho.setAttribute("aria-expanded", String(abrir));
+        corpo.classList.toggle("oculto", !abrir);
+      };
+      $("#btnImprimirPerm").onclick = () => imprimirListaRefeicao(pPermRef, "Permanência Operador");
+      $("#btnWhatsPerm").onclick = () => open(`https://wa.me/${CONFIG.whatsappContato.replace(/\D/g, "")}?text=${encodeURIComponent(textoResumoPorRef(pPermRef))}`, "_blank");
+      $("#btnCopiarPerm").onclick = async () => {
+        const txt = textoResumoPorRef(pPermRef);
+        try { await navigator.clipboard.writeText(txt); aviso("Lista copiada para a área de transferência"); }
+        catch { prompt("Copie a lista:", txt); }
+      };
+
+      // Histórico
       $("#formHistorico").addEventListener("submit", buscarHistorico);
       $("#btnExportarCsv").onclick = exportarCsv;
-      $("#btnImprimirHistorico").onclick = () => print();
+      $("#btnImprimirHistorico").onclick = imprimirRelatorioHistorico;
     }
 
     /* =====================================================================
-       10) Início
+       10) Inicialização
        ===================================================================== */
     (async function iniciar() {
       ligarEventos();
+      atualizarVisibilidadeAtalho();
 
       try { const b = await bancoFirebase(); if (b) { banco = b; modoLocal = false; } }
       catch (err) { console.warn("Firebase indisponível:", err); }
@@ -2161,9 +3843,8 @@
       if (!banco) {
         banco = bancoLocal();
         $("#avisoModo").classList.remove("oculto");
-        $("#avisoModo").innerHTML = `<span><b>Modo de teste.</b> Os pedidos ficam só neste aparelho.
-      Área da equipe: <b>admin</b> / <b>Tuleco4.0</b>.
-      Para valer, preencha o <code>firebaseConfig</code> no arquivo.</span>`;
+        $("#avisoModo").innerHTML = `<span><b>Modo local de demonstração.</b> Os pedidos ficam salvos apenas neste dispositivo.
+          Acesso à equipe: <b>admin</b> / <b>Tuleco4.0</b>.</span>`;
       }
       try { await banco.pronto(); }
       catch (err) {
