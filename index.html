@@ -1858,6 +1858,33 @@
     .conf-resumo div + div { border-top: 1px solid rgba(0, 0, 0, 0.06); }
     .conf-resumo dt { font-size: 13px; color: var(--tinta-media); }
     .conf-resumo dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--tinta); text-align: right; overflow-wrap: anywhere; }
+    .conf-salada { margin: 0 0 20px; text-align: left; }
+    .conf-salada-rot { display: block; font-size: 13px; font-weight: 600; color: var(--tinta-corpo); margin-bottom: var(--esp-2); }
+    .conf-salada-opcoes {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+      background: var(--poço); border-radius: var(--raio-pill); box-shadow: var(--sombra-cavidade);
+    }
+    .conf-salada-opcoes button {
+      min-height: 44px; border: 1px solid transparent; border-radius: var(--raio-pill);
+      background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: var(--tinta-media);
+      cursor: pointer; transition: var(--trans);
+    }
+    .conf-salada-opcoes button[aria-checked=true] {
+      background: linear-gradient(150deg, var(--tecla-topo), var(--tecla-base));
+      border-color: var(--borda-luz); color: var(--dtcea-azul); font-weight: 600;
+      box-shadow: var(--sombra-knob); animation: selecionar 320ms var(--ease-mola);
+    }
+    .conf-salada-opcoes button:active { transform: scale(0.97); }
+
+    .salada-perm { padding: var(--esp-4) var(--esp-5); }
+    .sp-cab { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--esp-3); font-size: 14px; font-weight: 600; color: var(--tinta); }
+    .sp-cab small { font-size: 12px; font-weight: 400; color: var(--tinta-media); }
+    .sp-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--esp-2); }
+    .sp-item { background: var(--poço); box-shadow: var(--sombra-cavidade); border-radius: var(--raio-tile); padding: var(--esp-3); text-align: center; }
+    .sp-item b { display: block; font-size: 24px; font-weight: 700; color: var(--dtcea-azul); font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .sp-item span { font-size: 12px; color: var(--tinta-media); }
+    .sp-ni b { color: var(--tinta-fraca); }
+
     .conf-acoes { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
 
     /* ── Microinterações refinadas ──────────────────────────────── */
@@ -2412,6 +2439,9 @@
           <button type="button" class="btn btn-2" style="margin-top:10px" id="btnLimparPerm">Limpar rascunho</button>
         </div>
 
+        <!-- Contagem de salada para o preparador do rancho -->
+        <div class="bloco salada-perm" id="saladaPerm" aria-live="polite"></div>
+
         <!-- Relatório do Dia & Impressão (Colapsável limpo) -->
         <div class="bloco bloco-impressao-perm">
           <button type="button" class="acordeao-gatilho" id="btnToggleRelatorioPerm" aria-expanded="false" aria-controls="corpoRelatorioPerm">
@@ -2628,6 +2658,13 @@
         <div><dt>Nome</dt><dd id="confNome"></dd></div>
         <div><dt>Setor</dt><dd id="confSetor"></dd></div>
       </dl>
+      <div class="conf-salada" role="radiogroup" aria-labelledby="confSaladaRot">
+        <span id="confSaladaRot" class="conf-salada-rot">Salada</span>
+        <div class="conf-salada-opcoes">
+          <button type="button" role="radio" aria-checked="false" data-salada="sim">Com salada</button>
+          <button type="button" role="radio" aria-checked="false" data-salada="nao">Sem salada</button>
+        </div>
+      </div>
       <div class="conf-acoes">
         <button type="button" class="btn btn-2" id="confNao">Voltar</button>
         <button type="button" class="btn" id="confSim">Confirmar pedido</button>
@@ -3057,19 +3094,31 @@
         $("#confSetor").textContent = setor;
         $("#tituloConfirmar").textContent = `Confirmar ${REFEICOES[refSel].toLowerCase()}?`;
         const ultimoFoco = document.activeElement;
+        let salada = null;
+        const opcoes = $$("#modalConfirmar [data-salada]");
+        const sim = $("#confSim");
+        opcoes.forEach((o) => {
+          o.setAttribute("aria-checked", "false");
+          o.onclick = () => {
+            salada = o.dataset.salada === "sim";
+            opcoes.forEach((x) => x.setAttribute("aria-checked", String(x === o)));
+            sim.disabled = false;
+          };
+        });
+        sim.disabled = true;
         m.classList.remove("oculto", "saindo");
-        setTimeout(() => $("#confSim").focus(), 30);
+        setTimeout(() => opcoes[0].focus(), 30);
         const fim = (ok) => {
           m.classList.add("saindo");
           document.removeEventListener("keydown", tecla);
           setTimeout(() => { m.classList.add("oculto"); m.classList.remove("saindo"); ultimoFoco?.focus?.(); }, 160);
           resolve(ok);
         };
-        const tecla = (e) => { if (e.key === "Escape") fim(false); };
+        const tecla = (e) => { if (e.key === "Escape") fim(null); };
         document.addEventListener("keydown", tecla);
-        $("#confSim").onclick = () => fim(true);
-        $("#confNao").onclick = () => fim(false);
-        m.onclick = (e) => { if (e.target === m) fim(false); };
+        sim.onclick = () => fim({ salada });
+        $("#confNao").onclick = () => fim(null);
+        m.onclick = (e) => { if (e.target === m) fim(null); };
       });
     }
 
@@ -3094,12 +3143,13 @@
         && p.usuario_dispositivo !== idDispositivo() && chaveNome(p.nome) === chaveNome(nome));
       if (repetido) { aviso(`${nome} (${setor}) já tem ${ARTIGO[refSel]} ${REFEICOES[refSel].toLowerCase()} de hoje`); return restaurar(); }
 
-      if (!(await confirmarPedido(refSel, nome, setor))) return restaurar();
+      const escolha = await confirmarPedido(refSel, nome, setor);
+      if (!escolha) return restaurar();
 
       guardado.set("qtn_nome", nome); guardado.set("qtn_setor", setor);
       const p = {
         id: idPedido(refSel, idDispositivo()), data: hojeISO(), refeicao: refSel,
-        nome, setor, quantidade: 1, hora: agoraHM(), entregue: false, usuario_dispositivo: idDispositivo(),
+        nome, setor, quantidade: 1, salada: escolha.salada, hora: agoraHM(), entregue: false, usuario_dispositivo: idDispositivo(),
       };
       const labelSpan = b.querySelector(".ref-acao-txt") || b.firstChild;
       const textoOriginal = labelSpan.textContent;
@@ -3164,6 +3214,13 @@
 
     const agrupar = (l, f) => l.reduce((m, p) => { const k = f(p); (m[k] ||= []).push(p); return m; }, {});
     const somarMarmitas = (l) => l.reduce((s, p) => s + (Number(p.quantidade) || 1), 0);
+    /* Salada: true = com, false = sem, ausente = não informado (lotes do Permanência / pedidos antigos) */
+    const contarSalada = (l) => ({
+      com: somarMarmitas(l.filter((p) => p.salada === true)),
+      sem: somarMarmitas(l.filter((p) => p.salada === false)),
+      ni: somarMarmitas(l.filter((p) => typeof p.salada !== "boolean")),
+    });
+    const textoSalada = (p) => p.salada === true ? "com salada" : p.salada === false ? "sem salada" : "";
 
     /* =====================================================================
        6a) Geração de Texto e Folha Oficial de Impressão A4
@@ -3175,13 +3232,14 @@
       const linhas = [
         `*DTCEA-SM · Marmitas — ${REFEICOES[ref]} (${dataLonga(hojeISO())})*`,
         `*TOTAL: ${totalMsg} marmita${totalMsg === 1 ? "" : "s"} (${lista.length} registro${lista.length === 1 ? "" : "s"})*`,
+        (() => { const c = contarSalada(lista); return `🥗 Com salada: ${c.com} · Sem salada: ${c.sem}${c.ni ? ` · Não informado: ${c.ni}` : ""}`; })(),
         "",
       ];
       Object.keys(porSetor).sort((a, b) => a.localeCompare(b, "pt-BR")).forEach((s) => {
         const totalS = somarMarmitas(porSetor[s]);
         linhas.push(`*${s} — ${totalS} marmita${totalS === 1 ? "" : "s"}*`);
         porSetor[s].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
-          .forEach((p) => linhas.push(`  • ${p.nome}: ${p.quantidade || 1}`));
+          .forEach((p) => linhas.push(`  • ${p.nome}: ${p.quantidade || 1}${textoSalada(p) ? ` (${textoSalada(p)})` : ""}`));
       });
       return linhas.join("\n");
     }
@@ -3231,7 +3289,7 @@
           return `
             <tr>
               <td style="text-align:center;width:34px;font-weight:700">${seq}</td>
-              <td><b>${escapar(p.nome)}</b></td>
+              <td><b>${escapar(p.nome)}</b>${textoSalada(p) ? ` <span style="font-size:8pt;font-weight:600">· ${textoSalada(p).toUpperCase()}</span>` : ""}</td>
               <td style="width:90px;text-align:center">${escapar(origemItem)}</td>
               <td style="width:52px;text-align:center">${escapar(p.hora || "—")}</td>
               <td style="width:52px;text-align:center;font-weight:800;font-size:10.5pt">${qtd}</td>
@@ -3259,6 +3317,7 @@
             <span>Total Geral</span>
             <strong>${totalGeral}</strong>
             <small>marmita${totalGeral === 1 ? "" : "s"}</small>
+            ${(() => { const c = contarSalada(listaImp); return `<small>C/ salada: ${c.com} · S/ salada: ${c.sem}${c.ni ? ` · N/I: ${c.ni}` : ""}</small>`; })()}
           </div>
         </div>
 
@@ -3467,6 +3526,14 @@
       }).join("");
 
       $("#permTotalConfirmado").textContent = `${totalRef} · ${REFEICOES[pPermRef]}`;
+      const cs = contarSalada(listaRef);
+      $("#saladaPerm").innerHTML = `
+        <div class="sp-cab"><span>Salada · ${escapar(REFEICOES[pPermRef])}</span><small>para o rancho</small></div>
+        <div class="sp-grid">
+          <div class="sp-item"><b>${cs.com}</b><span>Com salada</span></div>
+          <div class="sp-item"><b>${cs.sem}</b><span>Sem salada</span></div>
+          ${cs.ni ? `<div class="sp-item sp-ni"><b>${cs.ni}</b><span>Não informado</span></div>` : ""}
+        </div>`;
       $("#resumoPermSetores").innerHTML = CONFIG.setores.map((s) => {
         const q = somarMarmitas(porSetor[s] || []);
         return `<div class="rp-col ${q > 0 ? "ativo" : ""}"><span>${escapar(s)}</span><b>${q}</b></div>`;
@@ -3672,9 +3739,9 @@
 
     function exportarCsv() {
       if (!ultimoHistorico.length) return;
-      const linhas = [["data", "refeicao", "nome", "setor", "quantidade", "hora", "entregue"]];
+      const linhas = [["data", "refeicao", "nome", "setor", "quantidade", "salada", "hora", "entregue"]];
       [...ultimoHistorico].sort((a, b) => (a.data + a.refeicao).localeCompare(b.data + b.refeicao))
-        .forEach((p) => linhas.push([p.data, REFEICOES[p.refeicao] || p.refeicao, p.nome, p.setor || "", Number(p.quantidade) || 1, p.hora, p.entregue ? "sim" : "não"]));
+        .forEach((p) => linhas.push([p.data, REFEICOES[p.refeicao] || p.refeicao, p.nome, p.setor || "", Number(p.quantidade) || 1, p.salada === true ? "com" : p.salada === false ? "sem" : "", p.hora, p.entregue ? "sim" : "não"]));
       const csv = linhas.map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
       const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
       const a = document.createElement("a");
