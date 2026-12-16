@@ -1314,6 +1314,12 @@
     }
 
     /* ── Controles de Quantidade e Lista da Permanência ─────────── */
+    .perm-linhas { display: grid; gap: var(--esp-2); flex: 1 1 100%; }
+    .perm-linha { display: flex; align-items: center; gap: 10px; }
+    .perm-linha > span { flex: 1; font-size: 13.5px; font-weight: 500; color: var(--tinta-corpo); }
+    .perm-incluir { flex: 1 1 100%; margin-top: var(--esp-1); }
+    .lp-salada { font-size: 12px; color: var(--tinta-media); margin-left: auto; margin-right: 10px; }
+
     .perm-controles {
       display: flex;
       align-items: center;
@@ -2163,9 +2169,24 @@
       }
 
       .imp-assinatura-linha {
-        min-width: 130px;
-        color: #94A3B8;
+        display: block;
+        min-width: 110px;
+        height: 14px;
+        border-bottom: 1px solid #94A3B8;
       }
+
+      .imp-checklist td { padding-top: 7px; padding-bottom: 7px; }
+      .imp-col-checks { width: 120px; }
+      .imp-checklist .imp-check {
+        width: 16px; height: 16px; line-height: 14px;
+        margin: 1px 3px 1px 0; border-width: 1.8px;
+      }
+      .imp-meta-item { font-size: 7.5pt; color: #64748B; margin-top: 1px; }
+      .imp-salada { font-size: 8pt; font-weight: 800; letter-spacing: 0.02em; color: #64748B; }
+      .imp-salada.com { color: #166534; }
+      .imp-salada.sem { color: #9A3412; }
+      .imp-linha-salada td { font-size: 9pt !important; font-weight: 600; }
+      .imp-linha-salada td small { font-size: 7pt; font-weight: 600; }
 
       .imp-aviso-rascunho {
         border: 1.5px dashed #B45309;
@@ -2420,11 +2441,21 @@
 
         <div class="perm-controles" id="permControles" style="display:none">
           <span class="setor-label" id="permSetorLabel">—</span>
-          <button type="button" class="qtd-btn" id="permMenos" aria-label="Diminuir">−</button>
-          <div class="qtd-num" id="permQtdNum">1</div>
-          <button type="button" class="qtd-btn" id="permMais" aria-label="Aumentar">+</button>
-          <button type="button" class="btn" style="width:auto;padding:9px 18px;min-height:38px"
-            id="permAdicionar">Incluir</button>
+          <div class="perm-linhas">
+            <div class="perm-linha">
+              <span>Com salada</span>
+              <button type="button" class="qtd-btn" data-perm-menos="com" aria-label="Diminuir com salada">−</button>
+              <div class="qtd-num" id="permQtdCom">1</div>
+              <button type="button" class="qtd-btn" data-perm-mais="com" aria-label="Aumentar com salada">+</button>
+            </div>
+            <div class="perm-linha">
+              <span>Sem salada</span>
+              <button type="button" class="qtd-btn" data-perm-menos="sem" aria-label="Diminuir sem salada">−</button>
+              <div class="qtd-num" id="permQtdSem">0</div>
+              <button type="button" class="qtd-btn" data-perm-mais="sem" aria-label="Aumentar sem salada">+</button>
+            </div>
+          </div>
+          <button type="button" class="btn perm-incluir" id="permAdicionar">Incluir</button>
         </div>
 
         <div id="listaPermBox" class="oculto">
@@ -3256,15 +3287,16 @@
       const listaImp = [...confirmados];
       if (temRascunho) {
         listaPermMontada.forEach((item) => {
-          listaImp.push({
+          [[true, item.com], [false, item.sem]].filter(([, q]) => q > 0).forEach(([salada, q]) => listaImp.push({
             nome: `${eu?.nome || "Permanência"} (${item.setor}) [Rascunho não confirmado]`,
             setor: item.setor,
-            quantidade: item.qtd,
+            quantidade: q,
+            salada,
             hora: agoraHM(),
             entregue: false,
             viaPermancia: true,
             rascunho: true,
-          });
+          }));
         });
       }
 
@@ -3280,23 +3312,22 @@
         const subtotalSetor = somarMarmitas(itensSetor);
         const cabSetor = `
           <tr class="imp-linha-setor">
-            <td colspan="6">SETOR: ${escapar(setor)} — SUBTOTAL: ${subtotalSetor} MARMITA${subtotalSetor === 1 ? "" : "S"} (${itensSetor.length} lançamento${itensSetor.length === 1 ? "" : "s"})</td>
+            <td colspan="6">☐ SETOR ${escapar(setor)} — ${subtotalSetor} MARMITA${subtotalSetor === 1 ? "" : "S"} (${(() => { const c = contarSalada(itensSetor); return `${c.com} C/ SALADA · ${c.sem} S/ SALADA${c.ni ? ` · ${c.ni} N/I` : ""}`; })()})</td>
           </tr>`;
         const linhasItens = itensSetor.map((p) => {
           seq += 1;
           const qtd = Number(p.quantidade) || 1;
           const origemItem = p.rascunho ? "Rascunho" : p.viaPermancia ? "Permanência" : "Individual";
+          const caixas = Array.from({ length: qtd }, () => `<span class="imp-check">${p.entregue ? "✓" : "&nbsp;"}</span>`).join("");
+          const sal = p.salada === true ? `<span class="imp-salada com">C/ SALADA</span>`
+            : p.salada === false ? `<span class="imp-salada sem">S/ SALADA</span>` : `<span class="imp-salada">—</span>`;
           return `
             <tr>
-              <td style="text-align:center;width:34px;font-weight:700">${seq}</td>
-              <td><b>${escapar(p.nome)}</b>${textoSalada(p) ? ` <span style="font-size:8pt;font-weight:600">· ${textoSalada(p).toUpperCase()}</span>` : ""}</td>
-              <td style="width:90px;text-align:center">${escapar(origemItem)}</td>
-              <td style="width:52px;text-align:center">${escapar(p.hora || "—")}</td>
-              <td style="width:52px;text-align:center;font-weight:800;font-size:10.5pt">${qtd}</td>
-              <td style="width:175px">
-                <span class="imp-check">${p.entregue ? "✓" : "&nbsp;"}</span>
-                <span class="imp-assinatura-linha">&nbsp;__________________</span>
-              </td>
+              <td class="imp-col-checks">${caixas}</td>
+              <td><b>${escapar(p.nome)}</b><div class="imp-meta-item">${seq}. ${escapar(origemItem)} · ${escapar(p.hora || "—")}</div></td>
+              <td style="width:86px;text-align:center">${sal}</td>
+              <td style="width:40px;text-align:center;font-weight:800;font-size:11pt">${qtd}</td>
+              <td style="width:130px"><span class="imp-assinatura-linha">&nbsp;</span></td>
             </tr>`;
         }).join("");
         return cabSetor + linhasItens;
@@ -3346,19 +3377,23 @@
               }).join("")}
               <td style="background:#EEF2FF;color:#29166F;font-size:12pt">${totalGeral}</td>
             </tr>
+            ${[["C/ salada", "com"], ["S/ salada", "sem"]].map(([rot, k]) => `
+            <tr class="imp-linha-salada">
+              ${todosSetores.map((s) => { const q = contarSalada(porSetor[s] || [])[k]; return `<td class="${q === 0 ? "zero" : ""}">${q}</td>`; }).join("")}
+              <td>${contarSalada(listaImp)[k]} <small>${rot}</small></td>
+            </tr>`).join("")}
           </tbody>
         </table>
 
-        <h2 class="imp-secao-titulo">2. Relação Nominal e Conferência de Recebimento</h2>
-        <table class="imp-tabela">
+        <h2 class="imp-secao-titulo">2. Checklist de Entrega — marque ☐ a cada marmita entregue</h2>
+        <table class="imp-tabela imp-checklist">
           <thead>
             <tr>
-              <th style="text-align:center">Nº</th>
-              <th>Militar / Lançamento por Setor</th>
-              <th style="text-align:center">Origem</th>
-              <th style="text-align:center">Hora</th>
+              <th style="text-align:center">Entregue</th>
+              <th>Militar / Lançamento</th>
+              <th style="text-align:center">Salada</th>
               <th style="text-align:center">Qtd</th>
-              <th>Recebido / Rubrica</th>
+              <th>Rubrica</th>
             </tr>
           </thead>
           <tbody>
@@ -3472,7 +3507,7 @@
     /* =====================================================================
        6b) Permanência Operador
        ===================================================================== */
-    let pPermRef = "almoco", listaPermMontada = [], permSetorSel = null, permQtd = 1;
+    let pPermRef = "almoco", listaPermMontada = [], permSetorSel = null, permQtd = { com: 1, sem: 0 };
 
     function abrirPermanencia() {
       $("#permDataHoje").textContent = dataLonga(hojeISO());
@@ -3487,7 +3522,7 @@
         permSetorSel = b.dataset.setor;
         $("#permSetorLabel").textContent = permSetorSel;
         const existente = listaPermMontada.find((x) => x.setor === permSetorSel);
-        permQtd = existente ? existente.qtd : 1;
+        permQtd = existente ? { com: existente.com, sem: existente.sem } : { com: 1, sem: 0 };
         atualizarPermQtd();
         $("#permControles").style.display = "flex";
       };
@@ -3541,21 +3576,26 @@
     }
 
     function atualizarPermQtd() {
-      $("#permQtdNum").textContent = permQtd;
-      $("#permMenos").disabled = permQtd <= 1;
-      $("#permMais").disabled = permQtd >= 30;
+      const total = permQtd.com + permQtd.sem;
+      $("#permQtdCom").textContent = permQtd.com;
+      $("#permQtdSem").textContent = permQtd.sem;
+      ["com", "sem"].forEach((k) => {
+        $(`[data-perm-menos=${k}]`).disabled = permQtd[k] <= 0 || total <= 1;
+        $(`[data-perm-mais=${k}]`).disabled = total >= 30;
+      });
     }
 
     function desenharListaPerm() {
       const box = $("#listaPermBox");
       if (!listaPermMontada.length) { box.classList.add("oculto"); return; }
       box.classList.remove("oculto");
-      const total = listaPermMontada.reduce((s, x) => s + x.qtd, 0);
+      const total = listaPermMontada.reduce((s, x) => s + x.com + x.sem, 0);
       $("#permTotal").textContent = `${total} marmita${total === 1 ? "" : "s"}`;
       $("#listaPerm").innerHTML = listaPermMontada.map((x, i) => `
         <div class="lista-perm-item" style="${i === 0 ? "border-top:none;box-shadow:none" : ""}">
           <span class="lp-setor">${escapar(x.setor)}</span>
-          <span class="lp-qtd">${x.qtd}</span>
+          <span class="lp-salada">${x.com} c/ · ${x.sem} s/ salada</span>
+          <span class="lp-qtd">${x.com + x.sem}</span>
           <button type="button" class="lp-del" data-idx="${i}" aria-label="Remover ${escapar(x.setor)}">×</button>
         </div>`).join("");
       $$("#listaPerm .lp-del").forEach((b) => b.onclick = () => {
@@ -3569,17 +3609,27 @@
       const b = $("#btnEnviarPerm"); b.disabled = true; b.textContent = "Confirmando…";
       try {
         for (const item of listaPermMontada) {
-          const dispositivo = "perm_" + eu.usuario + "_" + item.setor.replace(/[^a-z0-9]/gi, "");
-          const p = {
-            id: idPedido(pPermRef, dispositivo),
-            data: hojeISO(), refeicao: pPermRef,
-            usuario: eu.usuario, nome: `${eu.nome} (${item.setor})`,
-            setor: item.setor, quantidade: item.qtd,
-            hora: agoraHM(), entregue: false,
-            usuario_dispositivo: dispositivo,
-            viaPermancia: true,
-          };
-          await banco.salvarPedido(p);
+          const base = "perm_" + eu.usuario + "_" + item.setor.replace(/[^a-z0-9]/gi, "");
+          /* Lote antigo (sem divisão de salada) é substituído pelos dois novos */
+          if (pedidosHoje.some((x) => x.id === idPedido(pPermRef, base))) {
+            try { await banco.apagarPedido(idPedido(pPermRef, base)); } catch (_) {}
+          }
+          for (const [suf, salada, qtd] of [["_cs", true, item.com], ["_ss", false, item.sem]]) {
+            const dispositivo = base + suf;
+            const id = idPedido(pPermRef, dispositivo);
+            if (!qtd) {
+              if (pedidosHoje.some((x) => x.id === id)) await banco.apagarPedido(id);
+              continue;
+            }
+            await banco.salvarPedido({
+              id, data: hojeISO(), refeicao: pPermRef,
+              usuario: eu.usuario, nome: `${eu.nome} (${item.setor})`,
+              setor: item.setor, quantidade: qtd, salada,
+              hora: agoraHM(), entregue: false,
+              usuario_dispositivo: dispositivo,
+              viaPermancia: true,
+            });
+          }
         }
         aviso(`${listaPermMontada.length} setor${listaPermMontada.length === 1 ? "" : "es"} confirmado${listaPermMontada.length === 1 ? "" : "s"}!`);
         listaPermMontada = [];
@@ -3907,13 +3957,15 @@
 
       // Permanência Operador
       $$(".ppref").forEach((b) => b.onclick = () => { pPermRef = b.dataset.ref; atualizarPPermRef(); });
-      $("#permMenos").onclick = () => { permQtd = Math.max(1, permQtd - 1); atualizarPermQtd(); };
-      $("#permMais").onclick = () => { permQtd = Math.min(30, permQtd + 1); atualizarPermQtd(); };
+      $$("[data-perm-menos]").forEach((b) => b.onclick = () => { const k = b.dataset.permMenos; permQtd[k] = Math.max(0, permQtd[k] - 1); atualizarPermQtd(); });
+      $$("[data-perm-mais]").forEach((b) => b.onclick = () => { const k = b.dataset.permMais; permQtd[k] += 1; atualizarPermQtd(); });
       $("#permAdicionar").onclick = () => {
         if (!permSetorSel) return;
         const idx = listaPermMontada.findIndex((x) => x.setor === permSetorSel);
-        if (idx >= 0) listaPermMontada[idx].qtd = permQtd;
-        else listaPermMontada.push({ setor: permSetorSel, qtd: permQtd });
+        if (permQtd.com + permQtd.sem < 1) return;
+        const item = { setor: permSetorSel, com: permQtd.com, sem: permQtd.sem };
+        if (idx >= 0) listaPermMontada[idx] = item;
+        else listaPermMontada.push(item);
         desenharListaPerm();
         $$("#setoresPermGrid .setor-btn").forEach((x) => x.setAttribute("aria-pressed", "false"));
         permSetorSel = null;
